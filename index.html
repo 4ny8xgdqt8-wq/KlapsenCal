@@ -1052,6 +1052,10 @@
             </div>
           </div>
 
+        </div>
+
+        <button type="button" id="kasse-meeting-add" class="meeting-add" onclick="window.openKasseMeetingModal()" disabled>＋ Treffen</button>
+        <p id="kasse-meeting-add-hint" class="meeting-add-hint" aria-live="polite"></p>
           <!-- Schnell-Aktionen Leiste -->
           <div class="wallet-quick-actions">
             <button
@@ -1071,7 +1075,13 @@
               <span>Ausgabe</span>
             </button>
           </div>
-        </div>
+
+
+        <section class="meeting-panel" aria-labelledby="kasse-meetings-title">
+          <div class="meeting-panel-head"><div><h2 id="kasse-meetings-title">Beiträge für Treffen</h2><p>10 € pro Familie und Treffen</p></div></div>
+          <div id="kasse-open-meetings"></div>
+          <details class="meeting-history"><summary>Abgeschlossene Treffen <span id="kasse-completed-count"></span></summary><div id="kasse-completed-meetings"></div></details>
+        </section>
 
         <!-- Buchungshistorie -->
         <div class="kasse-section-header">
@@ -3071,6 +3081,17 @@
             Speichern
           </button>
         </div>
+      </div>
+    </div>
+
+    <div id="kasse-meeting-modal" class="custom-modal-overlay" style="display:none" onclick="window.closeKasseMeetingModal()">
+      <div class="custom-modal" role="dialog" aria-modal="true" aria-labelledby="kasse-meeting-modal-title" onclick="event.stopPropagation()" style="max-width:360px;text-align:left">
+        <h3 id="kasse-meeting-modal-title" class="compact-modal-title">Neues Treffen</h3>
+        <form id="kasse-meeting-form">
+          <div class="form-group" style="margin-bottom:12px"><label for="kasse-meeting-date">Datum</label><input id="kasse-meeting-date" type="date" class="form-control" required></div>
+          <div class="form-group" style="margin-bottom:16px"><label for="kasse-meeting-name">Bezeichnung (optional)</label><input id="kasse-meeting-name" class="form-control" maxlength="60" placeholder="z. B. Grillabend"></div>
+          <div style="display:flex;gap:10px"><button type="button" class="btn-modal-close" style="flex:1;background:var(--surface-raised);color:var(--text-color)" onclick="window.closeKasseMeetingModal()">Abbrechen</button><button type="submit" class="btn-modal-close" style="flex:1.2;background:var(--primary-color)">Anlegen</button></div>
+        </form>
       </div>
     </div>
 

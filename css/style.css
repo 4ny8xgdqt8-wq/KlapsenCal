@@ -9903,3 +9903,30 @@ textarea {
 
 .title-stack[role="button"] { cursor: pointer; }
 .title-stack[role="button"]:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 4px; border-radius: 4px; }
+
+/* Kassenbeiträge für gemeinsame Treffen */
+.meeting-panel { margin: 22px 0 26px; background: var(--surface-raised); border: 1px solid var(--border-color); border-radius: 20px; overflow: hidden; }
+.meeting-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 17px 18px; }
+.meeting-panel-head h2 { font-size: 1.04rem; margin: 0; }
+.meeting-panel-head p { font-size: .76rem; color: var(--text-muted); margin: 4px 0 0; }
+.meeting-add { border: 1px solid var(--border-color); border-radius: 12px; padding: 12px 17px; background: var(--surface-raised); color: var(--primary-color); font-size: .9rem; font-weight: 700; white-space: nowrap; cursor: pointer; }
+.meeting-card { border-top: 1px solid var(--border-color); padding: 15px 18px; }
+.meeting-top { display: flex; justify-content: space-between; gap: 10px; align-items: center; }
+.meeting-top strong { font-size: .92rem; }
+.meeting-top small { display: block; margin-top: 3px; color: var(--text-muted); font-size: .75rem; }
+.meeting-count { font-size: .72rem; font-weight: 700; color: #bc8531; background: rgba(221,168,65,.14); border-radius: 20px; padding: 5px 9px; white-space: nowrap; }
+.meeting-count.done { color: #4aa578; background: rgba(85,189,136,.13); }
+.meeting-families { display: flex; flex-direction: column; margin-top: 10px; }
+.meeting-family { display: flex; align-items: center; gap: 9px; padding: 8px 0; }
+.meeting-avatar { width: 30px; height: 30px; object-fit: cover; border-radius: 50%; background: #345347; }
+.meeting-family-name { flex: 1; font-size: .81rem; font-weight: 650; }
+.meeting-status { border: 1px solid rgba(235,185,100,.32); background: rgba(235,185,100,.1); color: #bc8531; border-radius: 9px; padding: 7px 10px; font-size: .73rem; font-weight: 700; white-space: nowrap; }
+.meeting-empty { padding: 16px 18px; color: var(--text-muted); font-size: .82rem; }
+.meeting-history { border-top: 1px solid var(--border-color); }
+.meeting-history summary { cursor: pointer; padding: 13px 18px; color: var(--text-muted); font-size: .78rem; font-weight: 700; }
+#kasse > .meeting-add { width: 100%; margin-top: 16px; }
+#kasse > .meeting-add:disabled { opacity: .5; cursor: not-allowed; }
+.meeting-add-hint { margin: 4px 2px 0; color: var(--text-muted); font-size: .75rem; }
+.meeting-add-hint:empty { display: none; }
+#kasse > .wallet-quick-actions { margin-bottom: 0; }
+#kasse > .wallet-quick-actions .wallet-action-btn { flex-direction: row; justify-content: center; gap: 6px; }

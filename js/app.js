@@ -4038,6 +4038,8 @@ if (allDayCheckbox && timeGroup) {
 // 13. Kasse Logik (Gemeinschaftskasse)
 // ==========================================
 let allKasseBookings = [];
+let allKasseMeetings = [];
+let kasseMeetingsLoaded = false;
 let selectedKasseFilter = "alle";
 let editingKasseBookingId = null;
 let currentKasseBookingType = "einnahme";
@@ -4090,12 +4092,114 @@ function initKasseListener() {
       });
       allKasseBookings = list;
       renderKasseView();
+      renderKasseMeetings();
     },
     (error) => {
       console.error("Fehler beim Laden der Kasse:", error);
     },
   );
 }
+
+function initKasseMeetingsListener() {
+  onSnapshot(collection(db, "data_kasse_treffen"), (snapshot) => {
+    allKasseMeetings = snapshot.docs.map((entry) => ({ id: entry.id, ...entry.data() }));
+    kasseMeetingsLoaded = true;
+    renderKasseMeetings();
+  }, (error) => {
+    console.error("Fehler beim Laden der Treffen:", error);
+    const container = document.getElementById("kasse-open-meetings");
+    if (container) container.textContent = "Treffen konnten nicht geladen werden.";
+  });
+}
+
+function kasseToday() {
+  const now = new Date();
+  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+}
+
+function updateKasseMeetingButton() {
+  const button = document.getElementById("kasse-meeting-add");
+  const hint = document.getElementById("kasse-meeting-add-hint");
+  if (!button || !hint) return;
+  const exists = allKasseMeetings.some((meeting) => meeting.datum === kasseToday());
+  button.disabled = !kasseMeetingsLoaded || exists;
+  hint.textContent = exists ? "Für heute ist bereits ein Treffen eingetragen." : "";
+}
+
+function renderKasseMeetings() {
+  updateKasseMeetingButton();
+  const container = document.getElementById("kasse-open-meetings");
+  const completed = document.getElementById("kasse-completed-meetings");
+  if (!container || !completed) return;
+  const meetings = allKasseMeetings.map((meeting) => ({ ...meeting, paid: [0, 0, 0] }))
+    .sort((a, b) => (a.datum || "").localeCompare(b.datum || "") || a.id.localeCompare(b.id));
+  const payments = allKasseBookings.filter((booking) => booking.typ === "einnahme" && booking.beitragAbgleich === true && booking.createdAt?.toMillis)
+    .sort((a, b) => a.createdAt.toMillis() - b.createdAt.toMillis() || a.id.localeCompare(b.id));
+  payments.forEach((booking) => {
+    const family = kassePurposePresets.indexOf(normalizeKassePurpose(booking.zweck));
+    if (family < 0) return;
+    let remaining = Math.max(0, Math.round((Number(booking.betrag) || 0) * 100));
+    for (const meeting of meetings) {
+      if (!meeting.createdAt?.toMillis || meeting.createdAt.toMillis() > booking.createdAt.toMillis()) continue;
+      const amount = Math.min(remaining, 1000 - meeting.paid[family]);
+      meeting.paid[family] += amount;
+      remaining -= amount;
+      if (!remaining) break;
+    }
+  });
+  const card = (meeting) => {
+    const paidCount = meeting.paid.filter((value) => value >= 1000).length;
+    const families = meeting.paid.map((value, index) => {
+      if (value >= 1000) return "";
+      const name = kassePurposePresets[index];
+      const person = kasseFamilyMembers[name][0];
+      return `<div class="meeting-family"><img class="meeting-avatar" src="${escapeLokalHtml(getAuthorAvatarPath(person))}" alt=""><span class="meeting-family-name">${escapeLokalHtml(name)}</span><span class="meeting-status">${formatEuro((1000 - value) / 100)} · Offen</span></div>`;
+    }).join("");
+    return `<article class="meeting-card"><div class="meeting-top"><div><strong>${escapeLokalHtml(meeting.name || "Gemeinsames Treffen")}</strong><small>${escapeLokalHtml(formatDateObj(meeting.datum).formattedLong)}</small></div><span class="meeting-count ${paidCount === 3 ? "done" : ""}">${paidCount === 3 ? "✓ Alle bezahlt" : `${paidCount} von 3 bezahlt`}</span></div>${families ? `<div class="meeting-families">${families}</div>` : ""}</article>`;
+  };
+  const open = meetings.filter((meeting) => meeting.paid.some((value) => value < 1000)).reverse();
+  const done = meetings.filter((meeting) => meeting.paid.every((value) => value >= 1000)).reverse();
+  container.innerHTML = open.length ? open.map(card).join("") : '<p class="meeting-empty">Keine Beiträge offen.</p>';
+  completed.innerHTML = done.length ? done.map(card).join("") : '<p class="meeting-empty">Noch keine abgeschlossenen Treffen.</p>';
+  document.getElementById("kasse-completed-count").textContent = `(${done.length})`;
+}
+
+window.openKasseMeetingModal = function () {
+  updateKasseMeetingButton();
+  if (document.getElementById("kasse-meeting-add").disabled) return;
+  const form = document.getElementById("kasse-meeting-form");
+  form.reset();
+  document.getElementById("kasse-meeting-date").value = kasseToday();
+  document.getElementById("kasse-meeting-modal").style.display = "flex";
+};
+window.closeKasseMeetingModal = function () {
+  document.getElementById("kasse-meeting-modal").style.display = "none";
+};
+document.getElementById("kasse-meeting-form")?.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (!kasseMeetingsLoaded || allKasseMeetings.some((meeting) => meeting.datum === kasseToday())) {
+    updateKasseMeetingButton();
+    window.closeKasseMeetingModal();
+    return;
+  }
+  const button = event.currentTarget.querySelector('[type="submit"]');
+  button.disabled = true;
+  try {
+    if (!(await ensureAuth())) throw new Error("Anmeldung fehlgeschlagen");
+    await addDoc(collection(db, "data_kasse_treffen"), {
+      datum: document.getElementById("kasse-meeting-date").value,
+      name: document.getElementById("kasse-meeting-name").value.trim() || "Gemeinsames Treffen",
+      createdAt: serverTimestamp(),
+    });
+    window.closeKasseMeetingModal();
+  } catch (error) {
+    console.error("Fehler beim Speichern des Treffens:", error);
+    window.showAppModal("Fehler", "Das Treffen konnte nicht gespeichert werden: " + error.message);
+  } finally {
+    button.disabled = false;
+  }
+});
+window.setInterval(updateKasseMeetingButton, 60000);
 
 function formatEuro(amount) {
   const num = parseFloat(amount) || 0;
@@ -4213,7 +4317,9 @@ function createKasseFamilyGroup(familyName, bookings) {
 
   const bookingList = document.createElement("div");
   bookingList.className = "kasse-family-bookings";
+  let incomeCount = 0;
   bookings.forEach((booking) => {
+    if (booking.typ === "einnahme" && ++incomeCount > 5) return;
     bookingList.appendChild(createKasseBookingCard(booking));
   });
   group.appendChild(bookingList);
@@ -4483,7 +4589,8 @@ window.saveKasseBooking = async function () {
     zweck: purposeVal,
     datum: dateVal,
     notiz: notesVal,
-    createdAt: serverTimestamp(),
+    createdAt: editingKasseBookingId ? (allKasseBookings.find((booking) => booking.id === editingKasseBookingId)?.createdAt || serverTimestamp()) : serverTimestamp(),
+    beitragAbgleich: editingKasseBookingId ? allKasseBookings.find((booking) => booking.id === editingKasseBookingId)?.beitragAbgleich === true : true,
     lastAction: editingKasseBookingId ? "update" : "new",
   };
 
@@ -7802,6 +7909,7 @@ async function startFirebaseListeners() {
   initEventsListener();
   initShiftsListener();
   initKasseListener();
+  initKasseMeetingsListener();
   initExpensesListener();
   initPurchasesListener();
   initStauderListener();
