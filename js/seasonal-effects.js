@@ -196,17 +196,21 @@
       }
     }
 
-    document.body.appendChild(scene);
-    const positionScene = () => {
-      const tabBarRect = tabBar.getBoundingClientRect();
-      if (activeSeason === "newyear") scene.style.width = `${tabBarRect.width}px`;
-      scene.style.left = `${tabBarRect.left + (tabBarRect.width - scene.offsetWidth) / 2}px`;
-      scene.style.top = `${tabBarRect.top - scene.offsetHeight + 1}px`;
-    };
-    positionScene();
-    window.addEventListener("resize", positionScene, { passive: true });
-    window.visualViewport?.addEventListener("resize", positionScene, { passive: true });
-    window.visualViewport?.addEventListener("scroll", positionScene, { passive: true });
+    if (activeSeason === "xmas") {
+      tabBar.appendChild(scene);
+    } else {
+      document.body.appendChild(scene);
+      const positionScene = () => {
+        const tabBarRect = tabBar.getBoundingClientRect();
+        if (activeSeason === "newyear") scene.style.width = `${tabBarRect.width}px`;
+        scene.style.left = `${tabBarRect.left + (tabBarRect.width - scene.offsetWidth) / 2}px`;
+        scene.style.top = `${tabBarRect.top - scene.offsetHeight + 1}px`;
+      };
+      positionScene();
+      window.addEventListener("resize", positionScene, { passive: true });
+      window.visualViewport?.addEventListener("resize", positionScene, { passive: true });
+      window.visualViewport?.addEventListener("scroll", positionScene, { passive: true });
+    }
   }
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -498,11 +502,13 @@
     }));
   }
 
-  function drawSnowflake(flake) {
+  function drawSnowflake(flake, lightTheme) {
     context.save();
     context.translate(flake.x, flake.y);
     context.rotate(flake.rotation);
-    context.strokeStyle = `rgba(245, 250, 255, ${flake.opacity})`;
+    context.strokeStyle = lightTheme
+      ? `rgba(74, 133, 163, ${Math.min(1, flake.opacity + 0.15)})`
+      : `rgba(245, 250, 255, ${flake.opacity})`;
     context.lineWidth = Math.max(0.8, flake.size * 0.12);
     context.lineCap = "round";
 
@@ -535,6 +541,7 @@
 
   function drawSnowfall() {
     context.clearRect(0, 0, width, height);
+    const lightTheme = document.documentElement.dataset.theme === "light";
     for (const flake of flakes) {
       flake.phase += 0.012;
       flake.x += flake.drift + Math.sin(flake.phase) * 0.25;
@@ -548,7 +555,7 @@
       if (flake.x < -flake.size) flake.x = width + flake.size;
       if (flake.x > width + flake.size) flake.x = -flake.size;
 
-      drawSnowflake(flake);
+      drawSnowflake(flake, lightTheme);
     }
 
     if (!document.hidden) window.requestAnimationFrame(drawSnowfall);

@@ -9030,6 +9030,11 @@ textarea {
   z-index: 2;
 }
 
+:root[data-theme="light"].xmas-season .tab-bar::before {
+  background: linear-gradient(180deg, #f8fcff 0%, #d7ecf7 65%, #a9cedf 100%);
+  box-shadow: 0 1px 3px rgba(74, 133, 163, 0.5);
+}
+
 .easter-season .tab-bar::before {
   content: "";
   position: absolute;
@@ -9049,10 +9054,10 @@ textarea {
   z-index: 2;
 }
 
-.xmas-season .seasonal-scene {
-  position: fixed;
-  left: 0;
-  top: 0;
+.xmas-season .xmas-scene {
+  position: absolute;
+  left: 12px;
+  bottom: calc(100% - 1px);
   width: 72px;
   height: 34px;
   z-index: 10000;
