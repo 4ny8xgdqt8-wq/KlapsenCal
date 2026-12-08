@@ -9019,20 +9019,18 @@ textarea {
 .xmas-season .tab-bar::before {
   content: "";
   position: absolute;
-  top: -1px;
-  left: 12px;
-  right: 12px;
-  height: 9px;
-  border-radius: 50% 50% 5px 5px / 100% 100% 5px 5px;
-  background: linear-gradient(180deg, #fff 0%, #edf7ff 72%, #dbeaf5 100%);
-  box-shadow: 0 2px 5px rgba(210, 233, 250, 0.32);
+  bottom: calc(100% - 1px);
+  left: 10px;
+  right: 10px;
+  height: 14px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 14' preserveAspectRatio='none'%3E%3Cpath d='M0 10 Q12 4 25 7 T53 6 Q66 2 80 6 T112 6 Q128 2 145 6 T178 5 Q193 2 210 6 T242 6 Q257 2 274 5 T307 6 Q324 2 341 6 T375 5 Q391 2 407 6 T440 6 Q459 3 480 10 L480 14 L0 14Z' fill='%23d2e7f2'/%3E%3Cpath d='M0 10 Q12 4 25 7 T53 6 Q66 2 80 6 T112 6 Q128 2 145 6 T178 5 Q193 2 210 6 T242 6 Q257 2 274 5 T307 6 Q324 2 341 6 T375 5 Q391 2 407 6 T440 6 Q459 3 480 10 Q461 9 446 11 T412 10 Q395 9 380 11 T347 10 Q330 9 312 11 T278 10 Q260 9 245 11 T211 10 Q194 9 178 11 T145 10 Q128 9 112 11 T80 10 Q64 9 51 11 T25 10 Q12 9 0 12Z' fill='%23f8fdff'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 2px 3px rgba(115, 166, 192, 0.35));
   pointer-events: none;
   z-index: 2;
 }
 
 :root[data-theme="light"].xmas-season .tab-bar::before {
-  background: linear-gradient(180deg, #f8fcff 0%, #d7ecf7 65%, #a9cedf 100%);
-  box-shadow: 0 1px 3px rgba(74, 133, 163, 0.5);
+  filter: drop-shadow(0 1px 2px rgba(74, 133, 163, 0.55));
 }
 
 .easter-season .tab-bar::before {
@@ -9932,6 +9930,21 @@ textarea {
 #kasse > .wallet-quick-actions .wallet-action-btn { flex-direction: row; justify-content: center; gap: 6px; }
 
 /* Winterlicher Kalender in der Weihnachtszeit */
+.xmas-header-landscape,
+.easter-header-landscape { display: none; }
+.xmas-season body > header .xmas-header-landscape,
+.easter-season body > header .easter-header-landscape {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.xmas-season body > header > :not(svg),
+.easter-season body > header > :not(svg) { position: relative; }
+:root[data-theme="light"].xmas-season .xmas-header-landscape,
+:root[data-theme="light"].easter-season .easter-header-landscape { opacity: .7; }
 .xmas-season #termine .calendar-widget {
   border-radius: 18px;
   background: radial-gradient(circle at 8% 18%, rgba(172,220,241,.32) 0 1px, transparent 2px),
