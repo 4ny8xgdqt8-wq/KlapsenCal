@@ -3316,6 +3316,14 @@ select.form-control {
   margin-bottom: 16px;
 }
 
+#kasse > .segmented-control,
+#aufgaben > .segmented-control {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--surface-raised);
+}
+
 .segmented-control-btn {
   flex: 1;
   display: flex;
@@ -3375,7 +3383,10 @@ select.form-control {
 .expenses-card h3 { margin: 0 0 10px; }
 .expenses-card p { margin: 7px 0; }
 .expenses-entry, .expenses-actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+#subview-expenses .subview-heading-row .btn-kasse-add { padding-inline: 24px; }
 .expenses-modal { max-width: 430px; text-align: left; max-height: 90vh; overflow-y: auto; }
+.expenses-modal #expense-payer.is-invalid,
+.expenses-modal #expense-amount.is-invalid { border-color: #ef4444; box-shadow: 0 0 12px rgba(239, 68, 68, 0.55); }
 .expenses-modal label, .expenses-modal legend { display: block; margin: 10px 0 5px; font-weight: 700; font-size: 0.85rem; }
 .expenses-people { border: 1px solid var(--border-color); border-radius: 10px; margin: 12px 0; padding: 8px 12px; }
 .expenses-family { margin-bottom: 10px; }
@@ -9922,12 +9933,12 @@ textarea {
 .meeting-empty { padding: 16px 18px; color: var(--text-muted); font-size: .82rem; }
 .meeting-history { border-top: 1px solid var(--border-color); }
 .meeting-history summary { cursor: pointer; padding: 13px 18px; color: var(--text-muted); font-size: .78rem; font-weight: 700; }
-#kasse > .meeting-add { width: 100%; margin-top: 16px; }
-#kasse > .meeting-add:disabled { opacity: .5; cursor: not-allowed; }
+#subview-kasse > .meeting-add { width: 100%; margin-top: 16px; }
+#subview-kasse > .meeting-add:disabled { opacity: .5; cursor: not-allowed; }
 .meeting-add-hint { margin: 4px 2px 0; color: var(--text-muted); font-size: .75rem; }
 .meeting-add-hint:empty { display: none; }
-#kasse > .wallet-quick-actions { margin-bottom: 0; }
-#kasse > .wallet-quick-actions .wallet-action-btn { flex-direction: row; justify-content: center; gap: 6px; }
+#subview-kasse > .wallet-quick-actions { margin-bottom: 0; }
+#subview-kasse > .wallet-quick-actions .wallet-action-btn { flex-direction: row; justify-content: center; gap: 6px; }
 
 /* Winterlicher Kalender in der Weihnachtszeit */
 .xmas-header-landscape,

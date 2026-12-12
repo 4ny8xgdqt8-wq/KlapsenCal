@@ -2981,7 +2981,7 @@ let currentAufgabenSubTab = "anschaffungen";
 window.currentAufgabenSubTab = currentAufgabenSubTab;
 
 function switchAufgabenSubTab(subTab) {
-  if (!["anschaffungen", "ausgaben", "stauder"].includes(subTab)) subTab = "anschaffungen";
+  if (!["anschaffungen", "stauder"].includes(subTab)) subTab = "anschaffungen";
   currentAufgabenSubTab = subTab;
   window.currentAufgabenSubTab = subTab;
 
@@ -2993,19 +2993,15 @@ function switchAufgabenSubTab(subTab) {
 
   const btnPurchases = document.getElementById("seg-btn-purchases");
   const btnStauder = document.getElementById("seg-btn-stauder");
-  const btnExpenses = document.getElementById("seg-btn-expenses");
   const viewPurchases = document.getElementById("subview-purchases");
   const viewStauder = document.getElementById("subview-stauder");
-  const viewExpenses = document.getElementById("subview-expenses");
   const subTitle = document.getElementById("header-sub-title");
 
   // Deaktivieren aller Buttons und Ausblenden aller Subviews
   if (btnPurchases) btnPurchases.classList.remove("active");
   if (btnStauder) btnStauder.classList.remove("active");
-  if (btnExpenses) btnExpenses.classList.remove("active");
   if (viewPurchases) viewPurchases.style.display = "none";
   if (viewStauder) viewStauder.style.display = "none";
-  if (viewExpenses) viewExpenses.style.display = "none";
 
   if (subTab === "anschaffungen") {
     if (btnPurchases) btnPurchases.classList.add("active");
@@ -3016,10 +3012,6 @@ function switchAufgabenSubTab(subTab) {
       }
     }
     if (subTitle) subTitle.textContent = "Offene Anschaffungen & Budget";
-  } else if (subTab === "ausgaben") {
-    if (btnExpenses) btnExpenses.classList.add("active");
-    if (viewExpenses) viewExpenses.style.display = "block";
-    if (subTitle) subTitle.textContent = "Ausgaben";
   } else if (subTab === "stauder") {
     if (btnStauder) btnStauder.classList.add("active");
     if (viewStauder) {
@@ -3035,6 +3027,27 @@ function switchAufgabenSubTab(subTab) {
   }
 }
 window.switchAufgabenSubTab = switchAufgabenSubTab;
+
+window.currentKasseSubTab = "kasse";
+window.switchKasseSubTab = function (subTab) {
+  const selected = subTab === "ausgaben" ? "ausgaben" : "kasse";
+  window.currentKasseSubTab = selected;
+  for (const [name, buttonId, viewId] of [
+    ["kasse", "seg-btn-kasse", "subview-kasse"],
+    ["ausgaben", "seg-btn-expenses", "subview-expenses"],
+  ]) {
+    const active = name === selected;
+    const button = document.getElementById(buttonId);
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", String(active));
+    document.getElementById(viewId).style.display = active ? "block" : "none";
+  }
+  document.getElementById("header-sub-title").textContent = selected === "ausgaben" ? "Ausgaben" : "Gemeinschaftskasse";
+  const content = document.getElementById("content");
+  if (content) content.scrollTop = 0;
+  window.scrollTo(0, 0);
+  if (selected === "kasse" && typeof window.renderKasseView === "function") window.renderKasseView();
+};
 
 // Ausgaben und Zahlungen werden in Cent gespeichert, damit die Summe exakt bleibt.
 const expenseFamilies = {
@@ -3149,12 +3162,42 @@ function prepareExpenseForm() {
   const form = document.getElementById("expense-form");
   form.reset();
   const options = Object.keys(expenseFamilies).map((name) => `<option value="${name}">${name}</option>`).join("");
-  document.getElementById("expense-payer").innerHTML = options;
+  const payer = document.getElementById("expense-payer");
+  payer.innerHTML = '<option value="" selected>Bitte Familie auswählen</option>' + options;
+  payer.classList.remove("is-invalid");
+  payer.removeAttribute("aria-invalid");
+  const amount = document.getElementById("expense-amount");
+  amount.classList.remove("is-invalid");
+  amount.removeAttribute("aria-invalid");
   document.getElementById("expense-people").innerHTML = Object.entries(expenseFamilies).map(([family, members]) => `<div class="expenses-family"><strong>${family}</strong><div>${members.map((name) => `<label><input type="checkbox" name="expense-person" value="${name}"> ${name}</label>`).join("")}</div></div>`).join("");
   document.getElementById("expense-modal").style.display = "flex";
 }
 window.openExpenseForm = prepareExpenseForm;
 window.closeExpenseForm = () => { document.getElementById("expense-modal").style.display = "none"; };
+
+const expensePayer = document.getElementById("expense-payer");
+expensePayer.addEventListener("invalid", () => {
+  expensePayer.classList.add("is-invalid");
+  expensePayer.setAttribute("aria-invalid", "true");
+});
+expensePayer.addEventListener("change", () => {
+  if (expensePayer.value) {
+    expensePayer.classList.remove("is-invalid");
+    expensePayer.removeAttribute("aria-invalid");
+  }
+});
+
+const expenseAmount = document.getElementById("expense-amount");
+expenseAmount.addEventListener("invalid", () => {
+  expenseAmount.classList.add("is-invalid");
+  expenseAmount.setAttribute("aria-invalid", "true");
+});
+expenseAmount.addEventListener("input", () => {
+  if (expenseAmount.validity.valid) {
+    expenseAmount.classList.remove("is-invalid");
+    expenseAmount.removeAttribute("aria-invalid");
+  }
+});
 
 document.getElementById("expense-form").addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -3473,16 +3516,6 @@ let cachedUnfinishedTasksCount = 0;
 let cachedOpenPurchasesCount = 0;
 
 function updateCombinedBadges() {
-  const totalCount = cachedOpenPurchasesCount;
-
-  // Haupt-Badge in der Tab-Bar ("Was fehlt?")
-  const mainBadge = document.getElementById("tasks-badge");
-  if (mainBadge) {
-    mainBadge.textContent = totalCount;
-    if (totalCount > 0) mainBadge.classList.add("visible");
-    else mainBadge.classList.remove("visible");
-  }
-
   // Altes purchases-badge (falls irgendwo noch vorhanden)
   const oldPurchasesBadge = document.getElementById("purchases-badge");
   if (oldPurchasesBadge) {
@@ -7936,6 +7969,12 @@ function handleDeepLinkHash() {
   if (target === "kasse") {
     if (typeof window.switchTab === "function") {
       window.switchTab("kasse");
+      window.switchKasseSubTab("kasse");
+    }
+  } else if (target === "ausgaben") {
+    if (typeof window.switchTab === "function") {
+      window.switchTab("kasse");
+      window.switchKasseSubTab("ausgaben");
     }
   } else if (target === "stauder") {
     if (typeof window.switchTab === "function") {
@@ -7954,13 +7993,11 @@ function handleDeepLinkHash() {
         }
       }, 500);
     }
-  } else if (target === "aufgaben" || target === "anschaffungen" || target === "ausgaben") {
+  } else if (target === "aufgaben" || target === "anschaffungen") {
     if (typeof window.switchTab === "function") {
       window.switchTab("aufgaben");
       if (typeof window.switchAufgabenSubTab === "function") {
-        window.switchAufgabenSubTab(
-          target === "ausgaben" ? "ausgaben" : "anschaffungen",
-        );
+        window.switchAufgabenSubTab("anschaffungen");
       }
     }
   } else if (

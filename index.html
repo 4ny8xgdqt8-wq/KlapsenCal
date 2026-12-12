@@ -703,14 +703,6 @@
           <button
             type="button"
             class="segmented-control-btn"
-            id="seg-btn-expenses"
-            onclick="window.switchAufgabenSubTab('ausgaben')"
-          >
-            <span>Ausgaben</span>
-          </button>
-          <button
-            type="button"
-            class="segmented-control-btn"
             id="seg-btn-stauder"
             onclick="window.switchAufgabenSubTab('stauder')"
             title="Stauder Vorrats-Tracker"
@@ -808,17 +800,6 @@
           </div>
 
           <div id="purchases-list-container" class="event-list"></div>
-        </div>
-
-        <div id="subview-expenses" class="aufgaben-subview" style="display: none">
-          <div class="subview-heading-row">
-            <h2 class="subview-heading">Ausgaben</h2>
-            <button type="button" class="btn-kasse-add" onclick="window.openExpenseForm()">+ Ausgabe</button>
-          </div>
-          <div id="expenses-status" class="expenses-intro" role="status">Ausgaben werden geladen …</div>
-          <div id="expenses-summary"></div>
-          <div class="subview-heading-row"><h3>Ausgabenverlauf</h3></div>
-          <div id="expenses-list" class="event-list"></div>
         </div>
 
         <!-- SUBVIEW 3: Stauder Kronkorken-Tracker -->
@@ -1032,6 +1013,11 @@
 
       <!-- TAB 4: Kasse -->
       <div id="kasse" class="tab-content">
+        <div class="segmented-control" aria-label="Kassenansicht auswählen">
+          <button type="button" class="segmented-control-btn active" id="seg-btn-kasse" onclick="window.switchKasseSubTab('kasse')" aria-pressed="true">Kasse</button>
+          <button type="button" class="segmented-control-btn" id="seg-btn-expenses" onclick="window.switchKasseSubTab('ausgaben')" aria-pressed="false">Ausgaben</button>
+        </div>
+        <div id="subview-kasse">
         <!-- KlapsenCard Wallet -->
         <div class="wallet-card-container">
           <div class="wallet-card">
@@ -1163,6 +1149,18 @@
 
         <!-- Buchungsliste -->
         <div id="kasse-list-container" class="event-list"></div>
+        </div>
+        <div id="subview-expenses" class="aufgaben-subview" style="display: none">
+          <div class="subview-heading-row">
+            <h2 class="subview-heading">Ausgaben</h2>
+            <button type="button" class="btn-kasse-add" onclick="window.openExpenseForm()">+ Ausgabe</button>
+          </div>
+          <div id="expenses-status" class="expenses-intro" role="status">Ausgaben werden geladen …</div>
+          <div id="expenses-summary"></div>
+          <div class="subview-heading-row"><h3>Ausgabenverlauf</h3></div>
+          <div id="expenses-list" class="event-list"></div>
+        </div>
+
       </div>
     </div>
 
@@ -1230,7 +1228,6 @@
           <path d="m8 12 2.5 2.5L16 9" />
         </svg>
         <span>Anschaffungen</span>
-        <span id="tasks-badge" class="badge-bubble">0</span>
       </div>
       <div class="tab-item" onclick="switchTab('kasse', this)">
         <svg
@@ -3249,7 +3246,7 @@
             <label for="expense-description">Wofür?</label>
             <input id="expense-description" class="form-control" maxlength="120" placeholder="z. B. Einkauf">
             <label for="expense-payer">Bezahlt von Familie</label>
-            <select id="expense-payer" class="form-control"></select>
+            <select id="expense-payer" class="form-control" required></select>
             <fieldset class="expenses-people"><legend>Für welche Personen?</legend><div id="expense-people"></div></fieldset>
           </div>
           <label for="expense-amount">Betrag (€)</label>
@@ -3638,8 +3635,8 @@
             }
           }
         } else if (tabId === "kasse") {
-          if (typeof window.renderKasseView === "function")
-            window.renderKasseView();
+          if (typeof window.switchKasseSubTab === "function")
+            window.switchKasseSubTab(window.currentKasseSubTab || "kasse");
         } else if (tabId === "rezepte") {
           if (typeof window.renderRezepteView === "function")
             window.renderRezepteView();
@@ -3670,10 +3667,8 @@
               ? "Offene Anschaffungen & Budget"
               : window.currentAufgabenSubTab === "stauder"
                 ? "Stauder Kronkorken & Kisten"
-                : window.currentAufgabenSubTab === "ausgaben"
-                  ? "Ausgaben"
                 : "Offene Anschaffungen & Budget",
-          kasse: "Gemeinschaftskasse",
+          kasse: window.currentKasseSubTab === "ausgaben" ? "Ausgaben" : "Gemeinschaftskasse",
         };
         document.getElementById("header-sub-title").textContent =
           subTitles[tabId] || "Klapsentouren";
