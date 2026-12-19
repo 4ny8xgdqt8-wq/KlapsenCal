@@ -3217,21 +3217,43 @@
 
       window.doForceUpdate = async function () {
         window.closeConfirmModal();
+        if (navigator.onLine === false) {
+          window.showAppModal("Keine Verbindung", "Bitte verbinde dich mit dem Internet und versuche es erneut.");
+          return;
+        }
         window.showLoading(true, "Aktualisiere...");
         try {
-          if ("caches" in window) {
-            const keys = await caches.keys();
-            await Promise.all(keys.map((k) => caches.delete(k)));
-          }
-          if ("serviceWorker" in navigator) {
-            const regs = await navigator.serviceWorker.getRegistrations();
-            await Promise.all(regs.map((r) => r.unregister()));
+          const refresh = async () => {
+            if ("caches" in window) {
+              const keys = await caches.keys();
+              await Promise.all(keys.filter((key) => key.startsWith("klapsentouren-cache-")).map((key) => caches.delete(key)));
+            }
+            if ("serviceWorker" in navigator) {
+              const registration = await navigator.serviceWorker.getRegistration();
+              if (registration) await registration.update();
+            }
+          };
+          let timeout;
+          try {
+            await Promise.race([
+              refresh(),
+              new Promise((resolve) => { timeout = setTimeout(resolve, 4000); }),
+            ]);
+          } finally {
+            clearTimeout(timeout);
           }
         } catch (e) {
           console.error("Cache Reset Fehler:", e);
         }
-        const url = window.location.href.split("?")[0];
-        window.location.replace(url + "?u=" + Date.now());
+        try {
+          const url = new URL(window.location.href);
+          url.searchParams.set("u", Date.now());
+          window.location.replace(url.href);
+        } catch (e) {
+          console.error("Neuladen fehlgeschlagen:", e);
+          window.showLoading(false);
+          window.showAppModal("Aktualisierung fehlgeschlagen", "Bitte lade die App erneut oder versuche es später noch einmal.");
+        }
       };
     </script>
 
