@@ -1474,6 +1474,10 @@ function filterAndRenderUndated() {
         ),
     )
     .sort((a, b) => {
+      const dateA = a.Datum || "";
+      const dateB = b.Datum || "";
+      if (dateA && dateB && dateA !== dateB) return dateA < dateB ? -1 : 1;
+      if (dateA !== dateB) return dateA ? -1 : 1;
       const timeA = a.createdAt && a.createdAt.toMillis ? a.createdAt.toMillis() : 0;
       const timeB = b.createdAt && b.createdAt.toMillis ? b.createdAt.toMillis() : 0;
       return timeB - timeA;
