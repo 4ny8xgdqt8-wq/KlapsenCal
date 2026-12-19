@@ -1,5 +1,4 @@
 import { createRecipes } from "./recipes.js";
-import { createLokaleGuide } from "./lokale.js";
 import { calculateRecurrenceDates } from "./recurrence.js";
 import { expenseFamilies, expenseShares, calculateExpenseBalances } from "./expenses.js";
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
@@ -744,21 +743,7 @@ function renderAuthorSelects() {
   const avatar = document.getElementById("author-avatar");
   if (avatar) avatar.src = select.value ? getAuthorAvatarPath(select.value) : "logo.png";
 
-  const lokalSelect = document.getElementById("lokal-author") ||
-    document.getElementById("einkehr-author");
-  if (lokalSelect) {
-    const currentLokal = lokalSelect.value;
-    lokalSelect.innerHTML = '<option value="" disabled selected>Wähle Ersteller...</option>';
-    allAuthors.forEach((name) => {
-      const option = document.createElement("option");
-      option.value = name;
-      option.textContent = name;
-      lokalSelect.appendChild(option);
-    });
-    if (allAuthors.includes(currentLokal)) lokalSelect.value = currentLokal;
-  }
   renderFormParticipants();
-  renderLokalParticipants();
 }
 
 function initAuthorsListener() {
@@ -2777,26 +2762,6 @@ window.exportEventToCalendar = async function () {
   }
 };
 
-window.rateCurrentEventLocation = function () {
-  if (!currentDetailData) return;
-  const ev = currentDetailData;
-  window.closeEventDetails();
-  const lokalTabBtn =
-    document.querySelector(".tab-item[onclick*='lokale']") ||
-    document.querySelector(".tab-item[onclick*='einkehr']");
-  if (lokalTabBtn && typeof window.switchTab === "function") {
-    window.switchTab("lokale", lokalTabBtn);
-  }
-  window.openLokalModal(null, {
-    name: ev.Ort || ev.Titel || "",
-    ort: ev.Ort || "",
-    datum: ev.Datum || "",
-    link: ev.OrtLink || ev.Link || "",
-    author: ev.Ersteller || "",
-    teilnehmer: ev.Teilnehmer || {},
-  });
-};
-
 let currentGuestsData = { adults: 0, children: 0 };
 
 window.openGuestsModal = function () {
@@ -3892,24 +3857,6 @@ document.getElementById("event-author").addEventListener("change", (e) => {
     renderFormParticipants();
   }
 });
-
-const lokalAuthorEl =
-  document.getElementById("lokal-author") ||
-  document.getElementById("einkehr-author");
-if (lokalAuthorEl) {
-  lokalAuthorEl.addEventListener("change", (e) => {
-    const name = e.target.value;
-    const img =
-      document.getElementById("lokal-author-avatar") ||
-      document.getElementById("einkehr-author-avatar");
-    if (img) {
-      img.onerror = () => {
-        img.src = "logo.png";
-      };
-      img.src = name ? getAuthorAvatarPath(name) : "logo.png";
-    }
-  });
-}
 
 const allDayCheckbox = document.getElementById("event-all-day");
 const timeGroup = document.getElementById("time-group");
@@ -5508,17 +5455,9 @@ window.saveStauderKiste = saveStauderKiste;
 window.deleteStauderKiste = deleteStauderKiste;
 window.renderStauderKistenView = renderStauderKistenView;
 
-// ==========================================
-// 15. Restaurant- & Lokal-Guide Logik („Wo wir waren“ & „Geplant“)
-// ==========================================
 function escapeLokalHtml(str) {
   return escapeHtml(str || "");
 }
-
-const { initLokaleListener, renderLokaleView } = createLokaleGuide({
-  db, collection, onSnapshot, doc, setDoc, deleteDoc, ensureAuth,
-  getAuthors: () => allAuthors, getAuthorAvatarPath, uiIcon, escapeLokalHtml, renderEmptyState,
-});
 
 // ==========================================
 // 17. REZEPTE & KULINARIK (Look & Cook)
@@ -5538,7 +5477,6 @@ renderKasseView();
 renderPurchasesView();
 renderStauderView();
 renderStauderKistenView();
-renderLokaleView();
 renderRezepteView();
 updateNotificationButton();
 if (
@@ -5556,7 +5494,6 @@ if (
   }, 2500);
 }
 renderFormParticipants();
-renderLokalParticipants();
 renderFormGuests();
 
 // Namensauswahl steht auch vor der Anmeldung oder bei Verbindungsproblemen bereit.
@@ -5575,7 +5512,6 @@ async function startFirebaseListeners() {
   initPurchasesListener();
   initStauderListener();
   initStauderKistenListener();
-  initLokaleListener();
   initRezepteListener();
 }
 
@@ -5629,7 +5565,6 @@ function handleDeepLinkHash() {
       }
     }
   } else if (
-    target === "lokale" ||
     target === "rezepte" ||
     target === "termine"
   ) {

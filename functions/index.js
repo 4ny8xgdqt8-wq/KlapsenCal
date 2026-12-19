@@ -498,43 +498,6 @@ exports.trimSettledExpenses = functions
     return null;
   });
 
-/**
- * 7. Neues Lokal / Restaurant -> Push an alle Handys
- */
-exports.onLokalCreated = functions
-  .region("europe-west1")
-  .firestore.document("data_einkehr/{docId}")
-  .onCreate(async (snap, context) => {
-    const docId = context.params.docId;
-    const data = snap.data();
-    if (!data || !data.name) return null;
-
-    const name = data.name;
-    const ort = data.ort ? ` in ${data.ort}` : "";
-    const author = data.author || "Jemand";
-    const isGeplant = data.status === "geplant";
-
-    console.log(`Neues Lokal eingetragen: "${name}" von ${author}`);
-
-    const title = isGeplant
-      ? `${author} hat eine Lokal-Idee 💡`
-      : `${author} hat ein Lokal entdeckt 🍽️`;
-    const body = isGeplant
-      ? `${name}${ort} steht auf der Wunschliste.`
-      : `${name}${ort} ist jetzt im Guide.`;
-
-    await broadcastPushNotification(
-      {
-        title,
-        body,
-        url: "./index.html#lokale",
-        tag: `lokal-${docId}`,
-      },
-      author,
-    );
-    return null;
-  });
-
 function calculateRecurrenceDates(startDateStr, recurrenceType, durationType) {
   if (!recurrenceType || recurrenceType === "none") {
     return [startDateStr];

@@ -1,5 +1,5 @@
 // Format: JJJJMMTT.Laufnummer (bei weiteren Änderungen am selben Tag erhöhen).
-const VERSION = "20261219.7";
+const VERSION = "20261219.8";
 const CACHE_PREFIX = "klapsentouren-cache-";
 const CACHE_NAME = `${CACHE_PREFIX}${VERSION}`;
 
@@ -11,7 +11,6 @@ const CORE_ASSETS = [
   "./js/app.js",
   "./js/expenses.js",
   "./js/recurrence.js",
-  "./js/lokale.js",
   "./js/recipes.js",
   "./js/seasonal-effects.js",
 ];

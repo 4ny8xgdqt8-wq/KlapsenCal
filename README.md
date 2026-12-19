@@ -145,13 +145,12 @@
 - **🛸 Floating Glass Island Bottom-Bar**: Schwebende, zentrierte Navigationsleiste (iOS 18 Stil) mit starkem Blur, abgerundeten Ecken und weich mitgleitendem Smaragd-Glow-Indikator auf dem aktiven Tab.
 - **Klares Dark-Design**: Reduzierter, edler Hintergrund ohne ablenkende Grafiken für beste Lesbarkeit und maximalen Kontrast auf allen Tabs.
 - **Frosted-Glass-Design**: iOS-inspirierte Glas-Effekte mit dezenten Lichtkanten und Smaragd-Glow.
-- **🔝 Automatischer Scroll-to-Top bei Tab-Wechsel**: Beim Wechsel zwischen den Tabs (_Termine_, _Lokale_, _Rezepte_, _Anschaffungen_, _Kasse_) sowie den Sub-Tabs startet die Seite ab sofort immer automatisch ganz oben. Ein erneutes Antippen des bereits aktiven Tabs scrollt die Ansicht wie bei einer nativen iOS-App sanft zurück an den Anfang (_Tap-to-Top_).
+- **🔝 Automatischer Scroll-to-Top bei Tab-Wechsel**: Beim Wechsel zwischen den Tabs (_Termine_, _Rezepte_, _Anschaffungen_, _Kasse_) sowie den Sub-Tabs startet die Seite ab sofort immer automatisch ganz oben. Ein erneutes Antippen des bereits aktiven Tabs scrollt die Ansicht wie bei einer nativen iOS-App sanft zurück an den Anfang (_Tap-to-Top_).
 - **🔔 Echte Hintergrund-Mitteilungen (Umfassender Push für alle Bereiche)**: Benachrichtigungen erreichen das Smartphone ab sofort auch dann verlässlich, wenn die App geschlossen oder der Bildschirm gesperrt ist:
   - 📅 **Termine**: Bei neuen Terminen, Änderungen, Absagen sowie automatische 2h- und Vorabend-Erinnerungen (20:00 Uhr).
   - 🍺 **Stauder**: Sobald jemand Nachschub geholt hat (_„[Name] hat 1 Kiste Stauder geholt!“_).
   - 💰 **Kasse**: Bei jeder neuen Einzahlung oder verbuchten Ausgabe.
   - 🛒 **Anschaffungen**: Wenn neue Dinge auf die gemeinsame Wunschliste gesetzt werden.
-  - 🍽️ **Lokale**: Bei neuen Restaurant-Tipps und Empfehlungen im Guide.
   - _1-Klick-Bedienung_: Über das Glocken-Symbol in der Titelleiste lassen sich Mitteilungen mit einem einzigen Antippen an- (`🔔`) und ausschalten (`🔕`).
   - _Wichtig für Apple iPhone (iOS)_: Web-Push funktioniert auf iOS erst, wenn die App über Safari mit _„Zum Home-Bildschirm“_ installiert wurde.
 - **Vollwertige PWA**: Offline-fähig, installierbar auf Homescreen (iOS & Android) mit hochauflösenden Icons.
@@ -190,35 +189,6 @@ Jede Terminkategorie besitzt nun ein eigenes, passendes Symbol, das überall in 
 
 ---
 
-### 12. 🍽️ Restaurant- & Lokal-Guide („Wo wir waren“ & Geplante Wunschliste)
-
-- **Neuer Tab „🍽️ Lokale“ in der Hauptleiste**: Ein vollwertiger Restaurant- und Gastro-Guide für die Klapse, um getestete Lokale festzuhalten sowie neue Einkehrmöglichkeiten vorzumerken.
-- **Detaillierte Gastro-Bewertungskriterien**:
-  - 🍽️ **Essen & Trinken** (1–5 Sterne)
-  - 😊 **Service & Freundlichkeit** (1–5 Sterne)
-  - ✨ **Sauberkeit & Ambiente** (1–5 Sterne)
-  - 💶 **Preis-Leistung** (1–5 Sterne)
-  - **Automatische Gesamtnote & neutrale Vorbelegung**: Alle 4 Kriterien starten beim Anlegen standardmäßig bei soliden **3 von 5 Sternen** (`3.0 ⭐`). Die App errechnet aus euren Eingaben automatisch die exakte Ø Durchschnittsnote (z. B. `4.3 ⭐`) und sortiert die besuchten Lokale übersichtlich nach dieser Bewertung.
-- **Modernes Gastro-Kartendesign**:
-  - **Markantes Restaurant-Schild (Plakette)**: Der Name jedes Lokals sticht nun als elegantes Wirtshausschild im oberen Bereich hervor – veredelt mit leuchtendem Küchen-Icon (z. B. 🥩, 🍕, 🍺), markanter Typografie, Kategorie-Untertitel und direktem Google Maps Pin `📍 [Ort]` in einer sauberen, mobil-optimierten Unterzeile (garantiert perfekte Lesbarkeit auf jedem Smartphone ohne Textstauchung).
-  - **Schlanke Kriterien-Leiste**: Alle 4 Bewertungskriterien (Essen 🍽️, Service 😊, Ambiente ✨, Preis 💶) kompakt und übersichtlich in einer eleganten Glas-Zeile zusammengefasst.
-  - **Moderner Avatar-Stack**: Überlappende Teilnehmer-Avatare mit Namensliste für _„Dabei waren“_ bzw. _„Möchten mit“_.
-  - **Aufklappbarer Erfahrungsbericht (Akkordeon)**: Notizen und Berichte über das Essen bleiben standardmäßig platzsparend als dezente 1-Zeilen-Leiste (`💬 Erfahrungsbericht & Notizen ▾`) eingeklappt. Mit einem Fingertipp klappt der Text auf – so bleiben alle Karten einheitlich aufgeräumt.
-  - **Dezenter Footer**: Ersteller-Avatar links sowie Glas-Aktionsbuttons zum Bearbeiten (`✏️`) und Löschen (`🗑️`) rechts gebündelt.
-- **Teilnehmer-Tracking („Wer war dabei?“)**:
-  - **Dabei waren / Möchten mit**: Auf jeder Karte seht ihr sofort die Avatare und Namen aller Personen, die beim Besuch dabei waren oder bei der Wunschliste mitgehen möchten.
-- **📌 Geplante Lokale (Wunschliste)**:
-  - Lokale können als _„Geplant (Wunschliste)“_ eingetragen werden, wenn man sie aufgeschnappt hat und gerne mal hin möchte.
-  - Kriterien werden bei Wunschlisten-Einträgen ausgeblendet; stattdessen stehen Notizen, Speisekarte und wer Interesse hat im Fokus.
-- **Kategorien & Schnellfilter**:
-  - Schnellumschaltung zwischen _🌐 Alle_, _🍽️ Besucht_ und _📌 Geplant / Wunschliste_.
-  - Umfassende Filter nach 13 Kategorien: _🍽️ Deutsche Küche_, _🍕 Italienisch_, _🥩 Steak & Burger_, _🇬🇷 Griechisch_, _🍺 Brauhaus / Biergarten_, _🥢 Asiatisch_, _🍻 Kneipe / Bar_, _☕ Café & Brunch_, _🍔 Imbiss & Fast Food_, _🥘 Spanisch / Tapas_, _🌮 Mexikanisch_, _🍦 Eisdiele_, _🌐 International / Sonstiges_.
-- **Live-Suche**: Findet Lokale blitzschnell nach Name, Stadt/Ort, Küche oder Notizen.
-- **Schnellzugriff auf Speisekarten**: Direkter Button zu hinterlegten Online-Speisekarten und Websites (`📋 Speisekarte / Website ↗`).
-- **Schutz gegen Datenverlust beim Eintragen**: Ein versehentlicher Klick oder Wischen neben das Bewertungsfenster schließt den Dialog nicht mehr – eure Eingaben bleiben sicher erhalten, bis ihr bewusst auf Speichern, Abbrechen oder das Schließen-Kreuz tippt.
-
----
-
 ### 13. 📖 Rezeptbuch & Kulinarik („Look & Cook“)
 
 - **Neuer Haupt-Tab „📖 Rezepte“ in der Navigationsleiste**: Die vollwertige Integration eurer Rezeptbuch-App direkt in KlapsenCal! Alle gemeinsamen Lieblingsgerichte, Grillrezepte, Salate und Drinks an einem zentralen Ort.
@@ -254,5 +224,5 @@ Jede Terminkategorie besitzt nun ein eigenes, passendes Symbol, das überall in 
 ## 🛠️ Tech-Stack
 
 - **Frontend**: HTML5, CSS3 (Modern Glassmorphism & Custom Properties), Vanilla JavaScript (ES Modules).
-- **Backend / Realtime Database**: Firebase Firestore (`data_termine`, `data_kasse`, `data_anschaffungen`, `data_einkehr`, `data_rezepte`, `data_stauder`, `data_stauder_kisten`).
+- **Backend / Realtime Database**: Firebase Firestore (`data_termine`, `data_kasse`, `data_anschaffungen`, `data_rezepte`, `data_stauder`, `data_stauder_kisten`).
 - **Service Worker**: PWA Cache v4.26 mit Network-First Strategie für App-Ressourcen.
