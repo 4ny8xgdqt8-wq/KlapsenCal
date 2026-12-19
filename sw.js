@@ -1,15 +1,23 @@
 // Format: JJJJMMTT.Laufnummer (bei weiteren Änderungen am selben Tag erhöhen).
-const VERSION = "20261219.1";
-const CACHE_NAME = `klapsentouren-cache-${VERSION}`;
+const VERSION = "20261219.7";
+const CACHE_PREFIX = "klapsentouren-cache-";
+const CACHE_NAME = `${CACHE_PREFIX}${VERSION}`;
 
-const ASSETS_TO_CACHE = [
+const CORE_ASSETS = [
   "./",
   "./index.html",
   "./manifest.json",
-  "./README.md",
   "./css/style.css",
   "./js/app.js",
+  "./js/expenses.js",
+  "./js/recurrence.js",
+  "./js/lokale.js",
+  "./js/recipes.js",
   "./js/seasonal-effects.js",
+];
+
+const OPTIONAL_ASSETS = [
+  "./README.md",
   "./images/stauder.webp",
   "./logo.png",
   "./favicon.ico",
@@ -50,12 +58,15 @@ self.addEventListener("install", (event) => {
       .then((cache) => {
         console.log("[SW] Pre-caching core assets...");
         // Lokale Dateien beim Anlegen einer neuen Cache-Version frisch laden.
-        const assets = ASSETS_TO_CACHE.map((url) =>
-          url.startsWith("./") ? new Request(url, { cache: "reload" }) : url,
+        const freshRequest = (url) =>
+          url.startsWith("./") ? new Request(url, { cache: "reload" }) : url;
+        return cache.addAll(CORE_ASSETS.map(freshRequest)).then(() =>
+          Promise.all(OPTIONAL_ASSETS.map((url) =>
+            cache.add(freshRequest(url)).catch((err) => {
+              console.warn("[SW] Optional asset could not be pre-cached:", url, err);
+            }),
+          )),
         );
-        return cache.addAll(assets).catch((err) => {
-          console.warn("[SW] Some assets could not be pre-cached:", err);
-        });
       })
       .then(() => self.skipWaiting()),
   );
@@ -68,7 +79,7 @@ self.addEventListener("activate", (event) => {
       .then((keys) => {
         return Promise.all(
           keys.map((key) => {
-            if (key !== CACHE_NAME) {
+            if (key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME) {
               console.log("[SW] Deleting old cache:", key);
               return caches.delete(key);
             }
