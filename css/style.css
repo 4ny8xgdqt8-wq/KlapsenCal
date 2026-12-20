@@ -178,7 +178,6 @@ header {
   overflow-y: scroll;
   -webkit-overflow-scrolling: touch;
   padding: 0 16px calc(env(safe-area-inset-bottom) + 110px) 16px;
-  will-change: transform;
 }
 
 .tab-content {
@@ -7140,10 +7139,10 @@ body.is-scrolled .tab-bar {
 }
 
 #termine.has-selected-calendar-day .calendar-day-cell.selected {
-  outline: 2px solid rgba(143, 224, 208, 0.42);
+  outline: 2px solid var(--primary-glow);
   outline-offset: 2px;
   box-shadow:
-    0 0 0 4px rgba(143, 224, 208, 0.1),
+    0 0 0 4px var(--cinema-active),
     0 5px 14px rgba(0, 0, 0, 0.28);
   transform: translateY(-1px);
 }
@@ -7219,14 +7218,14 @@ body.is-scrolled .tab-bar {
 }
 
 .kasse-family-group[open] {
-  border-color: rgba(143, 224, 208, 0.24);
+  border-color: var(--cinema-border);
   border-left-color: var(--primary-color);
 }
 
 .kasse-family-monogram {
   color: var(--primary-color);
-  background: rgba(143, 224, 208, 0.1);
-  border-color: rgba(143, 224, 208, 0.2);
+  background: var(--cinema-active);
+  border-color: var(--cinema-border);
 }
 
 .kasse-family-latest-amount.positive,
