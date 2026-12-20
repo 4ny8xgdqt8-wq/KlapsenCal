@@ -692,19 +692,8 @@ header {
   color: #fef08a;
   padding: 2px 10px;
   border-radius: 12px;
-  box-shadow: 0 0 10px rgba(254, 240, 138, 0.4);
-  animation: pulseGlow 2s infinite;
   white-space: nowrap;
   flex-shrink: 0;
-}
-@keyframes pulseGlow {
-  0%,
-  100% {
-    box-shadow: 0 0 6px rgba(254, 240, 138, 0.3);
-  }
-  50% {
-    box-shadow: 0 0 14px rgba(254, 240, 138, 0.7);
-  }
 }
 .ticket-body {
   padding: 16px;
@@ -1209,22 +1198,9 @@ header {
   bottom: max(8px, env(safe-area-inset-bottom));
   left: 50%;
   transform: translateX(-50%) translateZ(0);
-  width: calc(100% - 28px);
-  max-width: 480px;
-  background: rgba(14, 22, 18, 0.86);
-  backdrop-filter: blur(24px) saturate(210%) brightness(1.2);
-  -webkit-backdrop-filter: blur(24px) saturate(210%) brightness(1.2);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-top: 1px solid rgba(255, 255, 255, 0.24);
   display: flex;
-  border-radius: 36px;
-  height: 68px;
   z-index: 9999;
-  padding: 0 6px;
   align-items: center;
-  box-shadow:
-    0 16px 40px rgba(0, 0, 0, 0.65),
-    0 0 24px rgba(143, 224, 208, 0.15);
   transition:
     transform 0.2s cubic-bezier(0.4, 0, 0.2, 1),
     opacity 0.4s ease;
@@ -6041,15 +6017,6 @@ header {
   text-transform: none;
 }
 
-.tab-bar {
-  background: rgba(18, 26, 22, 0.96);
-  border: 1px solid var(--border-color);
-  border-top: 1px solid var(--border-color);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-}
-
 .tab-indicator {
   background: rgba(143, 224, 208, 0.13);
   border-color: rgba(143, 224, 208, 0.28);
@@ -7363,9 +7330,6 @@ input[type="radio"] {
 }
 
 .tab-bar {
-  background: var(--nav-bg);
-  border-color: var(--border-color);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.34);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
 }
@@ -8951,3 +8915,388 @@ textarea {
 .easter-season body > header > :not(svg) { position: relative; }
 :root[data-theme="light"].xmas-season .xmas-header-landscape,
 :root[data-theme="light"].easter-season .easter-header-landscape { opacity: .7; }
+
+/* Cinematic design system: light and dark share the same structure. */
+:root {
+  --surface-radius: 20px;
+  --cinema-surface: linear-gradient(145deg, #293d4d, #172431 76%);
+  --cinema-feature: radial-gradient(ellipse at 90% 0%, rgba(108, 169, 255, .28), transparent 55%), linear-gradient(145deg, #30435f, #142031 80%);
+  --cinema-border: rgba(188, 211, 245, .2);
+  --cinema-shadow: 0 14px 32px rgba(0, 0, 0, .28), inset 0 1px rgba(255, 255, 255, .07);
+  --cinema-inset: rgba(255, 255, 255, .055);
+}
+:root:not([data-theme="light"]) {
+  --primary-color: #9ac5ff;
+  --primary-hover: #74acfa;
+  --primary-glow: rgba(103, 163, 250, .25);
+  --accent-color: #9ac5ff;
+  --bg-color: #0c121c;
+  --card-bg: #1b2a38;
+  --surface-raised: #263a49;
+  --text-color: #f3f8f6;
+  --text-muted: #b1c3c4;
+  --nav-bg: rgba(19, 34, 43, .97);
+  --border-color: rgba(188, 211, 245, .16);
+}
+:root[data-theme="light"] {
+  --primary-color: #205da4;
+  --primary-hover: #174783;
+  --primary-glow: rgba(32, 93, 164, .2);
+  --accent-color: #205da4;
+  --bg-color: #eaf0f7;
+  --card-bg: #fbfcff;
+  --surface-raised: #e5edf8;
+  --text-color: #192b40;
+  --text-muted: #52667e;
+  --nav-bg: rgba(250, 252, 255, .97);
+  --border-color: rgba(35, 81, 137, .2);
+  --cinema-surface: linear-gradient(145deg, #ffffff, #edf3fa);
+  --cinema-feature: radial-gradient(ellipse at 90% 0%, rgba(101, 155, 225, .24), transparent 55%), linear-gradient(145deg, #f8fbff, #dce9f8);
+  --cinema-border: rgba(35, 81, 137, .2);
+  --cinema-shadow: 0 12px 30px rgba(36, 60, 94, .12), inset 0 1px rgba(255, 255, 255, .9);
+  --cinema-inset: rgba(31, 81, 145, .07);
+}
+body,
+:root[data-theme="light"] body {
+  background: radial-gradient(ellipse at 50% -12%, rgba(91, 147, 220, .19), transparent 33rem), var(--bg-color);
+}
+body > header,
+body.is-scrolled > header,
+:root[data-theme="light"] body > header,
+:root[data-theme="light"] body.is-scrolled > header {
+  background: var(--cinema-surface);
+  border-bottom: 1px solid var(--cinema-border);
+  box-shadow: var(--cinema-shadow);
+}
+.main-title {
+  font-weight: 850;
+  letter-spacing: -.035em;
+}
+.sub-title {
+  letter-spacing: .05em;
+}
+#content {
+  padding-top: 6px;
+}
+#termine .calendar-widget,
+:root[data-theme="light"] #termine .calendar-widget {
+  margin: 12px 0 22px;
+  padding: 18px 12px 14px;
+  color: var(--text-color);
+  background: var(--cinema-feature);
+  border: 1px solid var(--cinema-border);
+  border-radius: 24px;
+  box-shadow: var(--cinema-shadow);
+}
+#termine .calendar-month-title,
+:root[data-theme="light"] #termine .calendar-month-title {
+  color: var(--text-color);
+  font-size: clamp(1.05rem, 4.5vw, 1.35rem);
+  font-weight: 850;
+  letter-spacing: -.035em;
+}
+#termine .calendar-weekdays,
+:root[data-theme="light"] #termine .calendar-weekdays {
+  margin-top: 16px;
+  margin-bottom: 6px;
+  letter-spacing: .04em;
+}
+#termine .calendar-day-cell:not(.selected):not(.today) {
+  background-color: var(--cinema-inset);
+  border-radius: 10px;
+}
+#content .section-title,
+#content .subview-heading,
+#content .undated-tab-heading-row h2,
+#content .kasse-history-title {
+  letter-spacing: -.025em;
+}
+:is(.ticket-card, .wallet-card, .kasse-balance-card),
+:root[data-theme="light"] :is(.ticket-card, .wallet-card) {
+  background: var(--cinema-feature);
+  border: 1px solid var(--cinema-border);
+  border-radius: 24px;
+  box-shadow: var(--cinema-shadow);
+}
+.ticket-header,
+:root[data-theme="light"] .ticket-header {
+  padding-top: 11px;
+  padding-bottom: 11px;
+  background: var(--cinema-inset);
+}
+:is(.event-card, .purchase-card, .lokal-card, .einkehr-card, .kasse-tx-card, .kasse-family-group, .purchases-budget-card, .rezepte-stats-card, .lokal-stats-card, .einkehr-stats-card, .stauder-stock-card, .stauder-stat-card, .stauder-chart-card, .stauder-kisten-kpi-card, .stauder-kisten-item) {
+  background: var(--cinema-surface);
+  border-color: var(--cinema-border);
+  box-shadow: var(--cinema-shadow);
+}
+.event-card { border-left-color: var(--evt-color, var(--primary-color)); }
+.purchase-card { border-left-color: var(--prio-color, var(--primary-color)); }
+:is(.lokal-card, .einkehr-card) { border-left-color: var(--lokal-accent, var(--primary-color)); }
+.rezept-card {
+  overflow: hidden;
+  background: var(--card-bg);
+  border-color: var(--cinema-border);
+  border-radius: var(--surface-radius);
+  box-shadow: var(--cinema-shadow);
+}
+.rezept-card-body {
+  padding: 16px;
+  background: var(--cinema-surface);
+}
+:is(.rezept-card-title, .event-title, .purchase-title, .ticket-title) {
+  letter-spacing: -.025em;
+}
+.tab-bar,
+:root[data-theme="light"] .tab-bar {
+  background: var(--nav-bg);
+  border: 1px solid var(--cinema-border);
+  border-radius: 22px;
+  box-shadow: var(--cinema-shadow);
+}
+.tab-indicator {
+  background: var(--cinema-inset);
+  border-color: var(--cinema-border);
+}
+.segmented-control {
+  padding: 5px;
+  border-radius: 16px;
+  background: var(--cinema-inset);
+  border-color: var(--cinema-border);
+}
+.segmented-control-btn.active {
+  border-radius: 12px;
+  background: var(--cinema-surface);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, .1);
+}
+:root[data-theme="light"] :is(.filter-chip.active, .timeframe-chip.active,
+  .kasse-history-filter.active, .segmented-control-btn.active,
+  .segmented-control-btn.active .seg-badge, .recipe-tag-choice.active) {
+  background: #dceaf9;
+  border-color: #8eafd7;
+}
+:root[data-theme="light"] #termine .calendar-day-cell.today {
+  color: var(--primary-color);
+  border-color: var(--primary-color);
+  box-shadow: inset 0 0 0 1px rgba(32, 93, 164, .25), 0 0 8px rgba(32, 93, 164, .18);
+}
+:is(.detail-modal-card, .event-modal-card, .recipe-detail-card, .modal-card, .custom-modal),
+:root[data-theme="light"] :is(.detail-modal-card, .event-modal-card, .recipe-detail-card, .modal-card, .custom-modal) {
+  background: var(--cinema-surface);
+  border-color: var(--cinema-border);
+  box-shadow: var(--cinema-shadow);
+}
+:is(.detail-header, .modal-header, .modal-title-header) {
+  background: var(--card-bg);
+  border-color: var(--cinema-border);
+}
+/* Stronger blue accents for actions and the active navigation item. */
+:root:not([data-theme="light"]) {
+  --cinema-action: linear-gradient(135deg, #b8d7ff, #74abf5);
+  --cinema-action-text: #0c2648;
+  --cinema-active: rgba(99, 161, 244, .22);
+}
+:root[data-theme="light"] {
+  --cinema-action: linear-gradient(135deg, #286fbe, #174f96);
+  --cinema-action-text: #fff;
+  --cinema-active: rgba(54, 116, 196, .14);
+}
+:root :is(.btn-submit, .btn-kasse-add, .lokal-add-button, .recipe-action-primary, .event-set-date-button),
+:root[data-theme="light"] :is(.btn-submit, .btn-kasse-add, .lokal-add-button, .recipe-action-primary, .event-set-date-button) {
+  color: var(--cinema-action-text);
+  background: var(--cinema-action);
+  border-color: transparent;
+  box-shadow: 0 6px 18px var(--primary-glow);
+}
+:root .tab-indicator {
+  background: var(--cinema-active);
+  border-color: var(--primary-glow);
+}
+:root .tab-item.active .tab-icon {
+  color: var(--primary-color);
+  stroke-width: 2;
+}
+:root :is(.filter-chip.active, .timeframe-chip.active) {
+  color: var(--primary-color);
+  background: var(--cinema-active);
+  border-color: var(--primary-glow);
+}
+:root :is(.event-title, .purchase-title, .rezept-card-title, .ticket-title) {
+  line-height: 1.25;
+  letter-spacing: -.03em;
+}
+:root .rezept-card {
+  border-radius: 22px;
+}
+:root .rezept-card-body {
+  border-top: 1px solid var(--cinema-border);
+}
+:root :is(.search-input, .event-sort-select, .recipe-sort-select) {
+  border-color: var(--cinema-border);
+  border-radius: 12px;
+}
+:root :is(.search-input, .event-sort-select, .recipe-sort-select):focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+/* A consistent, touch-friendly hierarchy across both themes. */
+:root :is(.event-card, .purchase-card, .kasse-tx-card, .kasse-family-group) {
+  border-radius: 18px;
+}
+:root :is(.event-title, .purchase-title, .rezept-card-title) {
+  font-size: 1.02rem;
+  line-height: 1.3;
+}
+:root :is(.event-meta, .purchase-meta, .rezept-card-meta) {
+  line-height: 1.5;
+}
+:root :is(.search-input, .event-sort-select, .recipe-sort-select) {
+  min-height: 44px;
+}
+:root :is(.btn-header-action, .calendar-nav-btn, .btn-detail-icon, .btn-close-modal) {
+  border-radius: 13px;
+}
+:root .tab-bar {
+  border-radius: 24px;
+}
+:root .tab-item {
+  min-height: 48px;
+}
+:root .tab-item.active {
+  font-weight: 800;
+}
+:root :is(.btn-submit, .btn-kasse-add, .lokal-add-button, .recipe-action-primary, .event-set-date-button) {
+  min-height: 44px;
+  border-radius: 14px;
+}
+:root :is(button, a, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+:root[data-theme="light"] :is(.ticket-card, .wallet-card, .kasse-balance-card) {
+  box-shadow: 0 16px 36px rgba(37, 83, 145, .16), inset 0 1px rgba(255, 255, 255, .9);
+}
+:root:not([data-theme="light"]) :is(.ticket-card, .wallet-card, .kasse-balance-card) {
+  box-shadow: 0 18px 38px rgba(0, 0, 0, .34), inset 0 1px rgba(220, 237, 255, .12);
+}
+/* Calendar and the next event */
+:root #termine .calendar-month-title {
+  font-size: clamp(1.15rem, 5vw, 1.45rem);
+  line-height: 1.15;
+}
+:root #termine .calendar-day-cell.has-events:not(.selected):not(.today) {
+  box-shadow: inset 0 0 0 1px var(--cinema-border);
+}
+:root #termine .calendar-day-cell.selected {
+  box-shadow: 0 5px 16px var(--primary-glow);
+}
+:root:not([data-theme="light"]) #termine .calendar-day-cell.today {
+  border-color: var(--primary-color);
+  color: #e4efff;
+  box-shadow: inset 0 0 0 1px var(--primary-glow), 0 0 9px var(--primary-glow);
+}
+:root #termine.has-selected-calendar-day .calendar-day-cell.today.selected {
+  border-color: #235a9d;
+  box-shadow: inset 0 0 0 1px #235a9d, 0 0 0 2px var(--primary-glow);
+}
+:root :is(.calendar-today-btn, .btn-day-add-event, .events-section-count) {
+  background: var(--cinema-active);
+  border-color: var(--cinema-border);
+  color: var(--primary-color);
+}
+:root :is(.filter-chip.active, .timeframe-chip.active, .recipe-tag-choice.active) {
+  border-color: var(--cinema-border);
+  background: var(--cinema-active);
+}
+:root :is(.rezept-badge-new, .rezept-badge-update) {
+  background: var(--cinema-action);
+  color: var(--cinema-action-text);
+  box-shadow: 0 2px 8px var(--primary-glow);
+}
+:root .ticket-body {
+  padding: 20px 18px;
+}
+:root .ticket-title {
+  font-size: clamp(1.18rem, 5vw, 1.45rem);
+}
+:root .ticket-day-huge {
+  color: var(--primary-color);
+  font-size: 2.2rem;
+  letter-spacing: -.05em;
+}
+:root .ticket-rip-separator {
+  border-left-color: var(--cinema-border);
+}
+:root .event-date-box {
+  background: var(--cinema-active);
+  border-radius: 13px;
+}
+
+/* Recipe imagery and cash overview */
+:root .rezept-card-hero {
+  height: clamp(135px, 36vw, 185px);
+}
+:root .rezept-card-hero-overlay {
+  background: linear-gradient(180deg, rgba(7, 18, 35, .58), transparent 45%, rgba(7, 18, 35, .45));
+}
+:root .rezept-card-hero-top {
+  top: 10px;
+  left: 10px;
+  right: 10px;
+}
+:root .wallet-balance-val {
+  font-size: clamp(2rem, 8vw, 2.8rem);
+  letter-spacing: -.05em;
+  line-height: 1.05;
+}
+:root .wallet-balance-label {
+  letter-spacing: .1em;
+}
+:root .kasse-tx-card {
+  border-left-color: var(--tx-color, var(--primary-color));
+}
+
+/* Empty states keep the existing actions and remain readable in both themes. */
+:root .empty-state,
+:root .empty-state.is-search {
+  background: var(--cinema-surface);
+  border: 1px solid var(--cinema-border);
+  box-shadow: var(--cinema-shadow);
+}
+:root .empty-state-icon,
+:root .empty-state.is-search .empty-state-icon {
+  color: var(--primary-color);
+  background: var(--cinema-active);
+  border-color: var(--cinema-border);
+}
+:root .empty-state-action,
+:root[data-theme="light"] .empty-state-action {
+  color: var(--primary-color);
+  background: var(--cinema-active);
+  border-color: var(--cinema-border);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root :is(.ticket-card, .event-card, .rezept-card, .purchase-card, .wallet-card) {
+    transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+  }
+  :root .tab-content.active {
+    animation: fadeIn 220ms ease-out;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root .tab-content.active { animation: none; }
+  :root :is(.ticket-card, .event-card, .rezept-card, .purchase-card, .wallet-card) { transition: none; }
+}
+@media (max-width: 360px) {
+  #termine .calendar-widget,
+  :root[data-theme="light"] #termine .calendar-widget {
+    padding-left: 9px;
+    padding-right: 9px;
+  }
+  :root #termine .calendar-month-title {
+    font-size: 1rem;
+    min-width: 0;
+  }
+  :root #termine .calendar-header {
+    gap: 3px;
+  }
+}

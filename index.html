@@ -31,23 +31,31 @@
     <script>
       (() => {
         let choice = "dark";
-        try { choice = localStorage.getItem("klapsen_theme") || "dark"; } catch (_) {}
+        try {
+          choice = localStorage.getItem("klapsen_theme") || "dark";
+        } catch (_) {}
         if (!["dark", "light", "system"].includes(choice)) choice = "dark";
         const system = window.matchMedia("(prefers-color-scheme: light)");
         const apply = () => {
-          const light = choice === "light" || (choice === "system" && system.matches);
+          const light =
+            choice === "light" || (choice === "system" && system.matches);
           document.documentElement.dataset.theme = light ? "light" : "dark";
           document.documentElement.dataset.themeChoice = choice;
           const meta = document.querySelector('meta[name="theme-color"]');
           if (meta) meta.content = light ? "#f1f5f4" : "#111522";
           document.querySelectorAll("[data-theme-option]").forEach((button) => {
-            button.setAttribute("aria-checked", String(button.dataset.themeOption === choice));
+            button.setAttribute(
+              "aria-checked",
+              String(button.dataset.themeOption === choice),
+            );
           });
         };
         window.setAppTheme = (value) => {
           if (!["dark", "light", "system"].includes(value)) return;
           choice = value;
-          try { localStorage.setItem("klapsen_theme", value); } catch (_) {}
+          try {
+            localStorage.setItem("klapsen_theme", value);
+          } catch (_) {}
           apply();
           const menu = document.getElementById("theme-menu");
           if (menu) menu.open = false;
@@ -84,9 +92,15 @@
         <div class="splash-subtitle">Zusammen unterwegs</div>
 
         <div class="splash-path">
-          <div class="splash-path-item"><span aria-hidden="true">📅</span> Termine &amp; Touren</div>
-          <div class="splash-path-item"><span aria-hidden="true">🍽️</span> Rezepte</div>
-          <div class="splash-path-item"><span aria-hidden="true">💰</span> Alles für die Runde</div>
+          <div class="splash-path-item">
+            <span aria-hidden="true">📅</span> Termine &amp; Touren
+          </div>
+          <div class="splash-path-item">
+            <span aria-hidden="true">🍽️</span> Rezepte
+          </div>
+          <div class="splash-path-item">
+            <span aria-hidden="true">💰</span> Alles für die Runde
+          </div>
         </div>
 
         <div class="splash-boot-walk" aria-hidden="true">
@@ -99,48 +113,146 @@
         <div class="splash-liquid-brew-wrap" aria-hidden="true">
           <div class="splash-liquid-brew-fill" id="splash-brew-fill"></div>
         </div>
-        <div class="splash-feature-ticker" id="splash-ticker-text">Lade Termine &amp; Kalender...</div>
+        <div class="splash-feature-ticker" id="splash-ticker-text">
+          Lade Termine &amp; Kalender...
+        </div>
         <div class="version" id="app-version">Lade...</div>
       </div>
     </div>
 
     <!-- Header -->
     <header>
-      <svg class="xmas-header-landscape" viewBox="0 0 800 90" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-        <path d="M0 67 Q80 40 170 68 T360 67 T550 64 T800 65 V90 H0Z" fill="#8bbbd0" opacity=".23"/>
-        <path d="M0 78 Q100 56 210 78 T420 77 T625 76 T800 75 V90 H0Z" fill="#d9f1f8" opacity=".34"/>
+      <svg
+        class="xmas-header-landscape"
+        viewBox="0 0 800 90"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path
+          d="M0 67 Q80 40 170 68 T360 67 T550 64 T800 65 V90 H0Z"
+          fill="#8bbbd0"
+          opacity=".23"
+        />
+        <path
+          d="M0 78 Q100 56 210 78 T420 77 T625 76 T800 75 V90 H0Z"
+          fill="#d9f1f8"
+          opacity=".34"
+        />
         <g fill="#a8d7dc" opacity=".65">
-          <path d="M25 77 41 35 57 77H48V84H34V77Z M65 79 78 46 91 79H84V85H72V79Z M698 79 712 42 726 79H720V85H704V79Z M742 78 760 30 778 78H769V85H751V78Z"/>
+          <path
+            d="M25 77 41 35 57 77H48V84H34V77Z M65 79 78 46 91 79H84V85H72V79Z M698 79 712 42 726 79H720V85H704V79Z M742 78 760 30 778 78H769V85H751V78Z"
+          />
         </g>
         <g fill="#f1fbff" opacity=".8">
-          <circle cx="110" cy="21" r="1.5"/><circle cx="187" cy="39" r="1"/><circle cx="293" cy="17" r="1.3"/><circle cx="505" cy="25" r="1.4"/><circle cx="627" cy="15" r="1"/><circle cx="685" cy="34" r="1.5"/>
+          <circle cx="110" cy="21" r="1.5" />
+          <circle cx="187" cy="39" r="1" />
+          <circle cx="293" cy="17" r="1.3" />
+          <circle cx="505" cy="25" r="1.4" />
+          <circle cx="627" cy="15" r="1" />
+          <circle cx="685" cy="34" r="1.5" />
         </g>
       </svg>
-      <svg class="easter-header-landscape" viewBox="0 0 800 90" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-        <path d="M0 70 Q95 43 190 69 T390 68 T600 66 T800 68 V90 H0Z" fill="#91cba9" opacity=".26"/>
-        <path d="M0 79 Q105 58 215 78 T425 78 T630 77 T800 78 V90 H0Z" fill="#b9dda6" opacity=".35"/>
+      <svg
+        class="easter-header-landscape"
+        viewBox="0 0 800 90"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path
+          d="M0 70 Q95 43 190 69 T390 68 T600 66 T800 68 V90 H0Z"
+          fill="#91cba9"
+          opacity=".26"
+        />
+        <path
+          d="M0 79 Q105 58 215 78 T425 78 T630 77 T800 78 V90 H0Z"
+          fill="#b9dda6"
+          opacity=".35"
+        />
         <g opacity=".75">
-          <ellipse cx="37" cy="76" rx="8" ry="11" fill="#f2bccc"/><ellipse cx="61" cy="79" rx="7" ry="9" fill="#f4dda0"/>
-          <ellipse cx="746" cy="79" rx="7" ry="9" fill="#cbbde8"/><ellipse cx="769" cy="76" rx="8" ry="11" fill="#a9dcd4"/>
-          <path d="M29 76h16 M739 79h14 M761 76h16" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>
+          <ellipse cx="37" cy="76" rx="8" ry="11" fill="#f2bccc" />
+          <ellipse cx="61" cy="79" rx="7" ry="9" fill="#f4dda0" />
+          <ellipse cx="746" cy="79" rx="7" ry="9" fill="#cbbde8" />
+          <ellipse cx="769" cy="76" rx="8" ry="11" fill="#a9dcd4" />
+          <path
+            d="M29 76h16 M739 79h14 M761 76h16"
+            fill="none"
+            stroke="#fff"
+            stroke-opacity=".7"
+            stroke-width="2"
+          />
         </g>
-        <g fill="#f8eab2" opacity=".8"><circle cx="115" cy="48" r="2"/><circle cx="190" cy="61" r="2"/><circle cx="609" cy="58" r="2"/><circle cx="682" cy="47" r="2"/></g>
+        <g fill="#f8eab2" opacity=".8">
+          <circle cx="115" cy="48" r="2" />
+          <circle cx="190" cy="61" r="2" />
+          <circle cx="609" cy="58" r="2" />
+          <circle cx="682" cy="47" r="2" />
+        </g>
       </svg>
       <div class="header-side header-side-left">
         <img src="logo.png?v=2.5.0" class="logo-img" alt="Logo" />
         <details class="theme-menu" id="theme-menu">
-          <summary class="btn-header-action theme-menu-button" title="Darstellung einstellen" aria-label="Darstellung einstellen">
-            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+          <summary
+            class="btn-header-action theme-menu-button"
+            title="Darstellung einstellen"
+            aria-label="Darstellung einstellen"
+          >
+            <svg
+              class="ui-icon"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"
+              />
+            </svg>
           </summary>
-          <div class="theme-menu-panel" role="radiogroup" aria-label="Darstellung">
+          <div
+            class="theme-menu-panel"
+            role="radiogroup"
+            aria-label="Darstellung"
+          >
             <span class="theme-menu-title">Darstellung</span>
-            <button type="button" role="radio" data-theme-option="dark" aria-checked="true" onclick="window.setAppTheme('dark')">Dunkel</button>
-            <button type="button" role="radio" data-theme-option="light" aria-checked="false" onclick="window.setAppTheme('light')">Hell</button>
-            <button type="button" role="radio" data-theme-option="system" aria-checked="false" onclick="window.setAppTheme('system')">System</button>
+            <button
+              type="button"
+              role="radio"
+              data-theme-option="dark"
+              aria-checked="true"
+              onclick="window.setAppTheme('dark')"
+            >
+              Dunkel
+            </button>
+            <button
+              type="button"
+              role="radio"
+              data-theme-option="light"
+              aria-checked="false"
+              onclick="window.setAppTheme('light')"
+            >
+              Hell
+            </button>
+            <button
+              type="button"
+              role="radio"
+              data-theme-option="system"
+              aria-checked="false"
+              onclick="window.setAppTheme('system')"
+            >
+              System
+            </button>
           </div>
         </details>
       </div>
-      <div class="title-stack" role="button" tabindex="0" aria-label="Zum Seitenanfang scrollen" title="Zum Seitenanfang scrollen">
+      <div
+        class="title-stack"
+        role="button"
+        tabindex="0"
+        aria-label="Zum Seitenanfang scrollen"
+        title="Zum Seitenanfang scrollen"
+      >
         <div class="main-title">Klapsentouren</div>
         <div class="sub-title" id="header-sub-title">Termine & Vorhaben</div>
       </div>
@@ -151,14 +263,29 @@
           onclick="window.requestNotificationPermission()"
           title="Benachrichtigungen aktivieren"
         >
-          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+          <svg
+            class="ui-icon"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" />
+          </svg>
         </button>
         <button
           class="btn-header-action"
           onclick="window.forceUpdate()"
           title="Update suchen"
         >
-          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.4-3"/></svg>
+          <svg
+            class="ui-icon"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path d="M20 7v5h-5M4 17v-5h5" />
+            <path d="M5.6 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.4-3" />
+          </svg>
         </button>
       </div>
     </header>
@@ -171,15 +298,23 @@
         <div class="calendar-widget" id="calendar-widget">
           <div class="calendar-header">
             <div class="calendar-header-left">
-            <button
-              type="button"
-              class="calendar-nav-btn"
-              onclick="window.navCalendarMonth(-1)"
-              title="Vorheriger Monat"
-            >
-              ‹
-            </button>
-            <button type="button" class="calendar-today-btn calendar-shift-btn" onclick="window.openShiftModal()" title="Schichten verwalten" aria-label="Schichten verwalten">Schichten</button>
+              <button
+                type="button"
+                class="calendar-nav-btn"
+                onclick="window.navCalendarMonth(-1)"
+                title="Vorheriger Monat"
+              >
+                ‹
+              </button>
+              <button
+                type="button"
+                class="calendar-today-btn calendar-shift-btn"
+                onclick="window.openShiftModal()"
+                title="Schichten verwalten"
+                aria-label="Schichten verwalten"
+              >
+                Schichten
+              </button>
             </div>
             <div class="calendar-month-title" id="calendar-month-year">
               Monat 2026
@@ -208,8 +343,16 @@
             ><span>So</span>
           </div>
           <div class="calendar-days-grid" id="calendar-days-grid"></div>
-          <div class="shift-legend"><span><i class="shift-marker peter"></i> Petter Spätschicht</span><span><i class="shift-marker dani"></i> Dani</span><span class="holiday-legend">Feiertag</span></div>
-          <div id="shift-day-summary" class="shift-day-summary" aria-live="polite"></div>
+          <div class="shift-legend">
+            <span><i class="shift-marker peter"></i> Peter Spätschicht</span
+            ><span><i class="shift-marker dani"></i> Dani</span
+            ><span class="holiday-legend">Feiertag</span>
+          </div>
+          <div
+            id="shift-day-summary"
+            class="shift-day-summary"
+            aria-live="polite"
+          ></div>
         </div>
 
         <!-- Abschnitts-Titel & Zurück-Button -->
@@ -229,80 +372,126 @@
             style="display: none"
             onclick="window.clearDateFilter()"
           >
-            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m18 6-12 12M6 6l12 12"/></svg> 30 Tage anzeigen
+            <svg
+              class="ui-icon"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="m18 6-12 12M6 6l12 12" />
+            </svg>
+            30 Tage anzeigen
           </button>
         </div>
 
         <div class="event-search-row">
-          <button type="button" class="event-filters-toggle" id="event-filters-toggle" aria-expanded="false" aria-controls="event-filters-panel" onclick="window.toggleEventFilters()">Filter <span id="event-filter-count" class="event-filter-count" hidden></span></button>
+          <button
+            type="button"
+            class="event-filters-toggle"
+            id="event-filters-toggle"
+            aria-expanded="false"
+            aria-controls="event-filters-panel"
+            onclick="window.toggleEventFilters()"
+          >
+            Filter
+            <span
+              id="event-filter-count"
+              class="event-filter-count"
+              hidden
+            ></span>
+          </button>
           <div class="search-container event-search-grow">
-            <span class="search-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg></span>
-            <input type="text" id="event-search" class="search-input" placeholder="Suchen..." oninput="filterAndRender()" />
+            <span class="search-icon"
+              ><svg
+                class="ui-icon"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <circle cx="11" cy="11" r="7" />
+                <path d="m16 16 4 4" /></svg
+            ></span>
+            <input
+              type="text"
+              id="event-search"
+              class="search-input"
+              placeholder="Suchen..."
+              oninput="filterAndRender()"
+            />
           </div>
         </div>
         <div class="event-filters-panel" id="event-filters-panel" hidden>
-            <div class="event-filter-timeframe"><div class="event-filter-label">Zeitraum</div>
-        <div class="timeframe-filter-bar" id="timeframe-container">
-          <button
-            type="button"
-            class="timeframe-chip active"
-            onclick="window.setTimeframeFilter('30d', this)"
-          >
-            30 Tage
-          </button>
-          <button
-            type="button"
-            class="timeframe-chip"
-            onclick="window.setTimeframeFilter('60d', this)"
-          >
-            60 Tage
-          </button>
-          <button
-            type="button"
-            class="timeframe-chip"
-            onclick="window.setTimeframeFilter('this_year', this)"
-          >
-            Dieses Jahr
-          </button>
-          <button
-            type="button"
-            class="timeframe-chip"
-            onclick="window.setTimeframeFilter('next_year', this)"
-          >
-            Nächstes Jahr
-          </button>
-          <button
-            type="button"
-            class="timeframe-chip"
-            onclick="window.setTimeframeFilter('all', this)"
-          >
-            Alle
-          </button>
-        </div>
-
+          <div class="event-filter-timeframe">
+            <div class="event-filter-label">Zeitraum</div>
+            <div class="timeframe-filter-bar" id="timeframe-container">
+              <button
+                type="button"
+                class="timeframe-chip active"
+                onclick="window.setTimeframeFilter('30d', this)"
+              >
+                30 Tage
+              </button>
+              <button
+                type="button"
+                class="timeframe-chip"
+                onclick="window.setTimeframeFilter('60d', this)"
+              >
+                60 Tage
+              </button>
+              <button
+                type="button"
+                class="timeframe-chip"
+                onclick="window.setTimeframeFilter('this_year', this)"
+              >
+                Dieses Jahr
+              </button>
+              <button
+                type="button"
+                class="timeframe-chip"
+                onclick="window.setTimeframeFilter('next_year', this)"
+              >
+                Nächstes Jahr
+              </button>
+              <button
+                type="button"
+                class="timeframe-chip"
+                onclick="window.setTimeframeFilter('all', this)"
+              >
+                Alle
+              </button>
             </div>
-            <div class="event-filter-label">Kategorie</div>
-        <div class="filter-chips" id="filter-container">
-          <div
-            class="filter-chip active"
-            onclick="selectCategory('Alle', this)"
-          >
-            Alle
           </div>
-        </div>
-
-            <div class="event-filter-sort"><label class="event-filter-label" for="event-sort">Sortierung</label>
-          <select
-            id="event-sort"
-            class="sort-select event-sort-select"
-            onchange="filterAndRender()"
-          >
-            <option value="upcoming">Chronologisch</option>
-            <option value="newest">Neueste</option>
-            <option value="alpha">A-Z</option>
-          </select>
+          <div class="event-filter-label">Kategorie</div>
+          <div class="filter-chips" id="filter-container">
+            <div
+              class="filter-chip active"
+              onclick="selectCategory('Alle', this)"
+            >
+              Alle
             </div>
-            <button type="button" class="event-filter-reset" onclick="window.resetEventFilters()">Filter zurücksetzen</button>
+          </div>
+
+          <div class="event-filter-sort">
+            <label class="event-filter-label" for="event-sort"
+              >Sortierung</label
+            >
+            <select
+              id="event-sort"
+              class="sort-select event-sort-select"
+              onchange="filterAndRender()"
+            >
+              <option value="upcoming">Chronologisch</option>
+              <option value="newest">Neueste</option>
+              <option value="alpha">A-Z</option>
+            </select>
+          </div>
+          <button
+            type="button"
+            class="event-filter-reset"
+            onclick="window.resetEventFilters()"
+          >
+            Filter zurücksetzen
+          </button>
         </div>
 
         <!-- Termine Liste Container -->
@@ -315,7 +504,9 @@
           <div class="undated-tab-heading-row">
             <div>
               <h2 id="undated-tab-title">Vorgemerkte Termine</h2>
-              <p>Hier sammelst du Vorhaben, solange das Datum noch offen ist.</p>
+              <p>
+                Hier sammelst du Vorhaben, solange das Datum noch offen ist.
+              </p>
             </div>
             <span id="undated-events-count" class="event-undated-count">0</span>
           </div>
@@ -328,7 +519,16 @@
           </button>
           <div class="event-search-row">
             <div class="search-container event-search-grow">
-              <span class="search-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg></span>
+              <span class="search-icon"
+                ><svg
+                  class="ui-icon"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="m16 16 4 4" /></svg
+              ></span>
               <input
                 type="text"
                 id="undated-event-search"
@@ -352,20 +552,12 @@
           </div>
           <div class="rezepte-stat-divider"></div>
           <div class="rezepte-stat-item">
-            <span
-              class="rezepte-stat-val"
-              id="rezepte-stat-top-cat"
-              >-</span
-            >
+            <span class="rezepte-stat-val" id="rezepte-stat-top-cat">-</span>
             <span class="rezepte-stat-lbl">Top-Kategorie</span>
           </div>
           <div class="rezepte-stat-divider"></div>
           <div class="rezepte-stat-item">
-            <span
-              class="rezepte-stat-val"
-              id="rezepte-stat-top-author"
-              >-</span
-            >
+            <span class="rezepte-stat-val" id="rezepte-stat-top-author">-</span>
             <span class="rezepte-stat-lbl">Aktivster Koch</span>
           </div>
         </div>
@@ -392,7 +584,16 @@
         <!-- Such- & Sortierfeld -->
         <div class="search-sort-bar list-search-row recipe-search-row">
           <div class="search-container list-search-grow">
-            <span class="search-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg></span>
+            <span class="search-icon"
+              ><svg
+                class="ui-icon"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <circle cx="11" cy="11" r="7" />
+                <path d="m16 16 4 4" /></svg
+            ></span>
             <input
               type="text"
               id="recipe-search"
@@ -568,9 +769,7 @@
 
         <!-- SUBVIEW 1: Offene Anschaffungen & Budget (Standard) -->
         <div id="subview-purchases" class="aufgaben-subview">
-          <div
-            class="subview-heading-row"
-          >
+          <div class="subview-heading-row">
             <h2 class="subview-heading">
               <span data-ui-icon="cart"></span> Offene Anschaffungen
             </h2>
@@ -637,13 +836,15 @@
               class="filter-chip"
               onclick="window.filterPurchases('offen', this)"
             >
-              <span class="status-dot pending" aria-hidden="true"></span> Noch zu besorgen
+              <span class="status-dot pending" aria-hidden="true"></span> Noch
+              zu besorgen
             </div>
             <div
               class="filter-chip"
               onclick="window.filterPurchases('erledigt', this)"
             >
-              <span class="status-dot done" aria-hidden="true"></span> Angeschafft
+              <span class="status-dot done" aria-hidden="true"></span>
+              Angeschafft
             </div>
           </div>
 
@@ -715,7 +916,9 @@
           <!-- Sparziel: Kühlschrank Kachel -->
           <div class="stauder-stock-card stauder-goal-card">
             <div class="stauder-goal-header">
-              <span class="stauder-goal-title"><span data-ui-icon="snowflake"></span> Kühlschrank</span>
+              <span class="stauder-goal-title"
+                ><span data-ui-icon="snowflake"></span> Kühlschrank</span
+              >
               <span id="stauder-goal-badge" class="stauder-goal-badge">0%</span>
             </div>
 
@@ -773,7 +976,9 @@
               <!-- Spalte 1: Titel, Badge & Substats -->
               <div class="stauder-kisten-header-left">
                 <div class="stauder-kisten-title-wrap">
-                  <span class="stauder-kisten-title"><span data-ui-icon="package"></span> Kisten-Verlauf</span>
+                  <span class="stauder-kisten-title"
+                    ><span data-ui-icon="package"></span> Kisten-Verlauf</span
+                  >
                   <span
                     id="stauder-kisten-stats-badge"
                     class="stauder-kisten-badge"
@@ -843,7 +1048,8 @@
               <div class="stauder-chart-card">
                 <div class="stauder-chart-header">
                   <span class="stauder-chart-title"
-                    ><span data-ui-icon="chart"></span> Monats-Verlauf (Kisten)</span
+                    ><span data-ui-icon="chart"></span> Monats-Verlauf
+                    (Kisten)</span
                   >
                   <span class="stauder-chart-badge">Letzte 6 Monate</span>
                 </div>
@@ -862,54 +1068,90 @@
       <!-- TAB 4: Kasse -->
       <div id="kasse" class="tab-content">
         <div class="segmented-control" aria-label="Kassenansicht auswählen">
-          <button type="button" class="segmented-control-btn active" id="seg-btn-kasse" onclick="window.switchKasseSubTab('kasse')" aria-pressed="true">Kasse</button>
-          <button type="button" class="segmented-control-btn" id="seg-btn-expenses" onclick="window.switchKasseSubTab('ausgaben')" aria-pressed="false">Ausgaben</button>
+          <button
+            type="button"
+            class="segmented-control-btn active"
+            id="seg-btn-kasse"
+            onclick="window.switchKasseSubTab('kasse')"
+            aria-pressed="true"
+          >
+            Kasse
+          </button>
+          <button
+            type="button"
+            class="segmented-control-btn"
+            id="seg-btn-expenses"
+            onclick="window.switchKasseSubTab('ausgaben')"
+            aria-pressed="false"
+          >
+            Ausgaben
+          </button>
         </div>
         <div id="subview-kasse">
-        <!-- KlapsenCard Wallet -->
-        <div class="wallet-card-container">
-          <div class="wallet-card">
-            <div class="wallet-balance-label">Aktueller Kassenbestand</div>
-            <div class="wallet-balance-row">
-              <span class="wallet-balance-val" id="kasse-total-balance"
-                >0,00 €</span
-              >
-              <span class="wallet-trend-badge" id="kasse-trend-badge"
-                >▲ +0,00 € diesen Monat</span
-              >
-            </div>
-
-            <div class="wallet-stat-tiles">
-              <div class="wallet-stat-tile wallet-stat-in">
-                <span class="wallet-stat-label"><span data-ui-icon="plus"></span> Gesamt-Einnahmen</span>
-                <span class="wallet-stat-val" id="kasse-total-in">+0,00 €</span>
-              </div>
-              <div class="wallet-stat-tile wallet-stat-out">
-                <span class="wallet-stat-label"><span data-ui-icon="minus"></span> Gesamt-Ausgaben</span>
-                <span class="wallet-stat-val" id="kasse-total-out"
-                  >-0,00 €</span
+          <!-- KlapsenCard Wallet -->
+          <div class="wallet-card-container">
+            <div class="wallet-card">
+              <div class="wallet-balance-label">Aktueller Kassenbestand</div>
+              <div class="wallet-balance-row">
+                <span class="wallet-balance-val" id="kasse-total-balance"
+                  >0,00 €</span
+                >
+                <span class="wallet-trend-badge" id="kasse-trend-badge"
+                  >▲ +0,00 € diesen Monat</span
                 >
               </div>
-            </div>
 
-            <div class="wallet-treasurer-row">
-              <img
-                src="avatars/Simone.webp"
-                onerror="this.onerror=null; this.src='logo.png';"
-                class="wallet-treasurer-avatar"
-                alt="Mone"
-              />
-              <span class="wallet-treasurer-copy">
-                <small>Kassenwart</small>
-                <strong>Mone</strong>
-              </span>
+              <div class="wallet-stat-tiles">
+                <div class="wallet-stat-tile wallet-stat-in">
+                  <span class="wallet-stat-label"
+                    ><span data-ui-icon="plus"></span> Gesamt-Einnahmen</span
+                  >
+                  <span class="wallet-stat-val" id="kasse-total-in"
+                    >+0,00 €</span
+                  >
+                </div>
+                <div class="wallet-stat-tile wallet-stat-out">
+                  <span class="wallet-stat-label"
+                    ><span data-ui-icon="minus"></span> Gesamt-Ausgaben</span
+                  >
+                  <span class="wallet-stat-val" id="kasse-total-out"
+                    >-0,00 €</span
+                  >
+                </div>
+              </div>
+
+              <div class="wallet-treasurer-row">
+                <img
+                  src="avatars/Simone.webp"
+                  onerror="
+                    this.onerror = null;
+                    this.src = 'logo.png';
+                  "
+                  class="wallet-treasurer-avatar"
+                  alt="Mone"
+                />
+                <span class="wallet-treasurer-copy">
+                  <small>Kassenwart</small>
+                  <strong>Mone</strong>
+                </span>
+              </div>
             </div>
           </div>
 
-        </div>
-
-        <button type="button" id="kasse-meeting-add" class="meeting-add" onclick="window.openKasseMeetingModal()" disabled>＋ Treffen</button>
-        <p id="kasse-meeting-add-hint" class="meeting-add-hint" aria-live="polite"></p>
+          <button
+            type="button"
+            id="kasse-meeting-add"
+            class="meeting-add"
+            onclick="window.openKasseMeetingModal()"
+            disabled
+          >
+            ＋ Treffen
+          </button>
+          <p
+            id="kasse-meeting-add-hint"
+            class="meeting-add-hint"
+            aria-live="polite"
+          ></p>
           <!-- Schnell-Aktionen Leiste -->
           <div class="wallet-quick-actions">
             <button
@@ -930,85 +1172,105 @@
             </button>
           </div>
 
-
-        <section class="meeting-panel" aria-labelledby="kasse-meetings-title">
-          <div class="meeting-panel-head"><div><h2 id="kasse-meetings-title">Beiträge für Treffen</h2><p>10 € pro Familie und Treffen</p></div></div>
-          <div id="kasse-open-meetings"></div>
-          <details class="meeting-history"><summary>Abgeschlossene Treffen <span id="kasse-completed-count"></span></summary><div id="kasse-completed-meetings"></div></details>
-        </section>
-
-        <!-- Buchungshistorie -->
-        <div class="kasse-section-header">
-          <div class="kasse-history-heading">
-            <div>
-              <h2 class="kasse-history-title">Buchungen</h2>
-              <p class="kasse-history-subtitle">
-                Alle Ein- und Ausgänge der Gruppe
-              </p>
+          <section class="meeting-panel" aria-labelledby="kasse-meetings-title">
+            <div class="meeting-panel-head">
+              <div>
+                <h2 id="kasse-meetings-title">Beiträge für Treffen</h2>
+                <p>10 € pro Familie und Treffen</p>
+              </div>
             </div>
-            <span id="kasse-bookings-count" class="kasse-history-total"
-              >0 Buchungen</span
-            >
-          </div>
-          <div
-            class="kasse-history-filters"
-            id="kasse-filter-chips"
-            role="group"
-            aria-label="Buchungen filtern"
-          >
-            <button
-              type="button"
-              class="kasse-history-filter active"
-              aria-pressed="true"
-              data-filter="alle"
-              onclick="window.filterKasse('alle', this)"
-            >
-              <span>Alle</span>
-              <span class="kasse-filter-count" id="kasse-filter-count-all"
-                >0</span
-              >
-            </button>
-            <button
-              type="button"
-              class="kasse-history-filter"
-              aria-pressed="false"
-              data-filter="einnahme"
-              onclick="window.filterKasse('einnahme', this)"
-            >
-              <span>Einnahmen</span>
-              <span class="kasse-filter-count" id="kasse-filter-count-in"
-                >0</span
-              >
-            </button>
-            <button
-              type="button"
-              class="kasse-history-filter"
-              aria-pressed="false"
-              data-filter="ausgabe"
-              onclick="window.filterKasse('ausgabe', this)"
-            >
-              <span>Ausgaben</span>
-              <span class="kasse-filter-count" id="kasse-filter-count-out"
-                >0</span
-              >
-            </button>
-          </div>
-        </div>
+            <div id="kasse-open-meetings"></div>
+            <details class="meeting-history">
+              <summary>
+                Abgeschlossene Treffen <span id="kasse-completed-count"></span>
+              </summary>
+              <div id="kasse-completed-meetings"></div>
+            </details>
+          </section>
 
-        <!-- Buchungsliste -->
-        <div id="kasse-list-container" class="event-list"></div>
+          <!-- Buchungshistorie -->
+          <div class="kasse-section-header">
+            <div class="kasse-history-heading">
+              <div>
+                <h2 class="kasse-history-title">Buchungen</h2>
+                <p class="kasse-history-subtitle">
+                  Alle Ein- und Ausgänge der Gruppe
+                </p>
+              </div>
+              <span id="kasse-bookings-count" class="kasse-history-total"
+                >0 Buchungen</span
+              >
+            </div>
+            <div
+              class="kasse-history-filters"
+              id="kasse-filter-chips"
+              role="group"
+              aria-label="Buchungen filtern"
+            >
+              <button
+                type="button"
+                class="kasse-history-filter active"
+                aria-pressed="true"
+                data-filter="alle"
+                onclick="window.filterKasse('alle', this)"
+              >
+                <span>Alle</span>
+                <span class="kasse-filter-count" id="kasse-filter-count-all"
+                  >0</span
+                >
+              </button>
+              <button
+                type="button"
+                class="kasse-history-filter"
+                aria-pressed="false"
+                data-filter="einnahme"
+                onclick="window.filterKasse('einnahme', this)"
+              >
+                <span>Einnahmen</span>
+                <span class="kasse-filter-count" id="kasse-filter-count-in"
+                  >0</span
+                >
+              </button>
+              <button
+                type="button"
+                class="kasse-history-filter"
+                aria-pressed="false"
+                data-filter="ausgabe"
+                onclick="window.filterKasse('ausgabe', this)"
+              >
+                <span>Ausgaben</span>
+                <span class="kasse-filter-count" id="kasse-filter-count-out"
+                  >0</span
+                >
+              </button>
+            </div>
+          </div>
+
+          <!-- Buchungsliste -->
+          <div id="kasse-list-container" class="event-list"></div>
         </div>
-        <div id="subview-expenses" class="aufgaben-subview" style="display: none">
+        <div
+          id="subview-expenses"
+          class="aufgaben-subview"
+          style="display: none"
+        >
           <div class="subview-heading-row">
             <h2 class="subview-heading">Ausgaben</h2>
-            <button type="button" class="btn-kasse-add" onclick="window.openExpenseForm()">+ Ausgabe</button>
+            <button
+              type="button"
+              class="btn-kasse-add"
+              onclick="window.openExpenseForm()"
+            >
+              + Ausgabe
+            </button>
           </div>
-          <div id="expenses-status" class="expenses-intro" role="status">Ausgaben werden geladen …</div>
+          <div id="expenses-status" class="expenses-intro" role="status">
+            Ausgaben werden geladen …
+          </div>
           <div id="expenses-summary"></div>
           <div class="subview-heading-row"><h3>Ausgabenverlauf</h3></div>
           <div id="expenses-list" class="event-list"></div>
         </div>
-
       </div>
     </div>
 
@@ -1029,7 +1291,11 @@
         </svg>
         <span>Termine</span>
       </div>
-      <div class="tab-item" onclick="switchTab('vormerkungen', this)" title="Vormerkungen">
+      <div
+        class="tab-item"
+        onclick="switchTab('vormerkungen', this)"
+        title="Vormerkungen"
+      >
         <svg
           class="tab-icon"
           viewBox="0 0 24 24"
@@ -1094,7 +1360,15 @@
               onclick="editEventFromDetail()"
               title="Bearbeiten"
             >
-              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>
+              <svg
+                class="ui-icon"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="M12 20h9" />
+                <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z" />
+              </svg>
             </button>
             <button
               class="btn-detail-icon"
@@ -1103,14 +1377,30 @@
               title="Löschen"
               style="color: #ef4444"
             >
-              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M8 6V4h8v2m-11 0 1 14h12l1-14M10 11v5M14 11v5"/></svg>
+              <svg
+                class="ui-icon"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  d="M3 6h18M8 6V4h8v2m-11 0 1 14h12l1-14M10 11v5M14 11v5"
+                />
+              </svg>
             </button>
             <button
               class="btn-detail-icon"
               onclick="closeEventDetails()"
               title="Schließen"
             >
-              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m18 6-12 12M6 6l12 12"/></svg>
+              <svg
+                class="ui-icon"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="m18 6-12 12M6 6l12 12" />
+              </svg>
             </button>
           </div>
           <div class="detail-title-section" style="padding-right: 120px">
@@ -1218,10 +1508,21 @@
               target="_blank"
               class="btn-action-tile"
             >
-              <span data-ui-icon="link"></span> <span>Weblink / Info öffnen</span>
+              <span data-ui-icon="link"></span>
+              <span>Weblink / Info öffnen</span>
             </a>
-            <button type="button" id="btn-export-calendar" class="btn-action-tile" onclick="window.exportEventToCalendar()">
-              <span data-ui-icon="calendar"></span> <span>In Kalender übernehmen<br><small>Einzeltermin · mit Uhrzeit: 1 Stunde</small></span>
+            <button
+              type="button"
+              id="btn-export-calendar"
+              class="btn-action-tile"
+              onclick="window.exportEventToCalendar()"
+            >
+              <span data-ui-icon="calendar"></span>
+              <span
+                >In Kalender übernehmen<br /><small
+                  >Einzeltermin · mit Uhrzeit: 1 Stunde</small
+                ></span
+              >
             </button>
           </div>
 
@@ -1244,14 +1545,18 @@
                 <span class="rsvp-summary-count adult" id="rsvp-adults-count"
                   >0</span
                 >
-                <span class="rsvp-summary-label"><span data-ui-icon="users"></span> Erwachsene</span>
+                <span class="rsvp-summary-label"
+                  ><span data-ui-icon="users"></span> Erwachsene</span
+                >
               </div>
               <div class="rsvp-summary-divider"></div>
               <div class="rsvp-summary-item">
                 <span class="rsvp-summary-count child" id="rsvp-children-count"
                   >0</span
                 >
-                <span class="rsvp-summary-label"><span data-ui-icon="users"></span> Kinder</span>
+                <span class="rsvp-summary-label"
+                  ><span data-ui-icon="users"></span> Kinder</span
+                >
               </div>
             </div>
 
@@ -1286,29 +1591,103 @@
       </div>
     </div>
 
-    <div id="shift-modal" class="custom-modal-overlay" style="display:none" onclick="if (event.target === this) window.closeShiftModal()">
-      <div class="event-modal-card" role="dialog" aria-modal="true" aria-labelledby="shift-modal-title">
+    <div
+      id="shift-modal"
+      class="custom-modal-overlay"
+      style="display: none"
+      onclick="if (event.target === this) window.closeShiftModal();"
+    >
+      <div
+        class="event-modal-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="shift-modal-title"
+      >
         <div class="detail-header modal-title-header">
-          <h2 id="shift-modal-title" class="modal-title">Schichten verwalten</h2>
-          <button type="button" class="btn-detail-icon" onclick="window.closeShiftModal()" aria-label="Schließen">×</button>
+          <h2 id="shift-modal-title" class="modal-title">
+            Schichten verwalten
+          </h2>
+          <button
+            type="button"
+            class="btn-detail-icon"
+            onclick="window.closeShiftModal()"
+            aria-label="Schließen"
+          >
+            ×
+          </button>
         </div>
         <div class="event-modal-body shift-management">
           <p>Für alle sichtbar. Änderungen werden gemeinsam gespeichert.</p>
           <form id="shift-pattern-form">
             <h3>Peter · Wochenrhythmus</h3>
-            <p>Wähle einen Tag in einer bekannten Schichtwoche. Der Wechsel gilt ab dieser Woche.</p>
-            <div class="form-group"><label for="shift-anchor">Bekannte Schichtwoche</label><input id="shift-anchor" type="date" required></div>
-            <div class="form-group"><label for="shift-anchor-type">Schicht in dieser Woche</label><select id="shift-anchor-type"><option value="early">Frühschicht</option><option value="late">Spätschicht</option></select></div>
-            <button type="submit" class="calendar-today-btn">Wochenrhythmus speichern</button>
+            <p>
+              Wähle einen Tag in einer bekannten Schichtwoche. Der Wechsel gilt
+              ab dieser Woche.
+            </p>
+            <div class="form-group">
+              <label for="shift-anchor">Bekannte Schichtwoche</label
+              ><input id="shift-anchor" type="date" required />
+            </div>
+            <div class="form-group">
+              <label for="shift-anchor-type">Schicht in dieser Woche</label
+              ><select id="shift-anchor-type">
+                <option value="early">Frühschicht</option>
+                <option value="late">Spätschicht</option>
+              </select>
+            </div>
+            <button type="submit" class="calendar-today-btn">
+              Wochenrhythmus speichern
+            </button>
           </form>
           <form id="shift-exception-form">
             <h3>Peter · Abweichung</h3>
-            <div class="form-group"><label for="shift-exception-date">Datum</label><input id="shift-exception-date" type="date" required></div>
-            <div class="form-group"><label for="shift-exception-scope">Gilt für</label><select id="shift-exception-scope"><option value="day">Diesen Tag</option><option value="week">Ganze Woche (Mo–So)</option></select></div>
-            <div class="form-group"><label for="shift-exception-type">Schicht</label><select id="shift-exception-type"><option value="early">Frühschicht</option><option value="late">Spätschicht</option><option value="off">Frei</option><option value="reset">Wieder Wochenrhythmus verwenden</option></select></div>
-            <button type="submit" class="calendar-today-btn">Abweichung speichern</button>
+            <div class="form-group">
+              <label for="shift-exception-date">Datum</label
+              ><input id="shift-exception-date" type="date" required />
+            </div>
+            <div class="form-group">
+              <label for="shift-exception-scope">Gilt für</label
+              ><select id="shift-exception-scope">
+                <option value="day">Diesen Tag</option>
+                <option value="week">Ganze Woche (Mo–So)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="shift-exception-type">Schicht</label
+              ><select id="shift-exception-type">
+                <option value="early">Frühschicht</option>
+                <option value="late">Spätschicht</option>
+                <option value="off">Frei</option>
+                <option value="reset">Wieder Wochenrhythmus verwenden</option>
+              </select>
+            </div>
+            <button type="submit" class="calendar-today-btn">
+              Abweichung speichern
+            </button>
           </form>
-          <section><h3>Dani · Wochenendarbeit</h3><p>Wochenendtage antippen, um Arbeit einzutragen oder zu entfernen.</p><div class="shift-month-nav"><button type="button" class="calendar-today-btn" onclick="window.shiftMonth(-1)">‹</button><strong id="shift-month-title"></strong><button type="button" class="calendar-today-btn" onclick="window.shiftMonth(1)">›</button></div><div id="shift-weekends" class="shift-weekends"></div></section>
+          <section>
+            <h3>Dani · Wochenendarbeit</h3>
+            <p>
+              Wochenendtage antippen, um Arbeit einzutragen oder zu entfernen.
+            </p>
+            <div class="shift-month-nav">
+              <button
+                type="button"
+                class="calendar-today-btn"
+                onclick="window.shiftMonth(-1)"
+              >
+                ‹</button
+              ><strong id="shift-month-title"></strong
+              ><button
+                type="button"
+                class="calendar-today-btn"
+                onclick="window.shiftMonth(1)"
+              >
+                ›
+              </button>
+            </div>
+            <div id="shift-weekends" class="shift-weekends"></div>
+          </section>
           <p id="shift-status" role="status"></p>
         </div>
       </div>
@@ -1332,7 +1711,14 @@
             onclick="window.closeEventModal()"
             title="Schließen"
           >
-            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m18 6-12 12M6 6l12 12"/></svg>
+            <svg
+              class="ui-icon"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="m18 6-12 12M6 6l12 12" />
+            </svg>
           </button>
         </div>
         <div class="event-modal-body">
@@ -1386,7 +1772,10 @@
               id="birth-year-group"
               style="display: none; width: 100%"
             >
-              <label><span data-ui-icon="cake"></span> Geburtsjahr (für Altersanzeige)</label>
+              <label
+                ><span data-ui-icon="cake"></span> Geburtsjahr (für
+                Altersanzeige)</label
+              >
               <input
                 type="number"
                 id="event-birth-year"
@@ -1425,12 +1814,19 @@
                 <input type="checkbox" id="event-date-open" />
                 <span class="undated-toggle-copy">
                   <strong>Datum noch offen</strong>
-                  <small>Optional Von–Bis angeben. Teilnehmer legst du fest, sobald ein konkretes Datum steht.</small>
+                  <small
+                    >Optional Von–Bis angeben. Teilnehmer legst du fest, sobald
+                    ein konkretes Datum steht.</small
+                  >
                 </span>
               </label>
             </div>
 
-            <div class="undated-range-group" id="event-open-range" style="display: none">
+            <div
+              class="undated-range-group"
+              id="event-open-range"
+              style="display: none"
+            >
               <div class="undated-range-heading">
                 <strong>Möglicher Zeitraum</strong>
                 <small>Der Termin bleibt dabei unverbindlich.</small>
@@ -1438,11 +1834,19 @@
               <div class="undated-range-fields">
                 <div class="form-group">
                   <label for="event-open-from">Von</label>
-                  <input type="date" id="event-open-from" class="form-control" />
+                  <input
+                    type="date"
+                    id="event-open-from"
+                    class="form-control"
+                  />
                 </div>
                 <div class="form-group">
                   <label for="event-open-until">Bis</label>
-                  <input type="date" id="event-open-until" class="form-control" />
+                  <input
+                    type="date"
+                    id="event-open-until"
+                    class="form-control"
+                  />
                 </div>
               </div>
             </div>
@@ -1498,7 +1902,8 @@
                   user-select: none;
                   margin: 0;
                 "
-                ><span data-ui-icon="sun"></span> Ganztägiger Termin (ohne Uhrzeit)</label
+                ><span data-ui-icon="sun"></span> Ganztägiger Termin (ohne
+                Uhrzeit)</label
               >
             </div>
 
@@ -1558,7 +1963,8 @@
                     font-weight: 700;
                     color: var(--text-color);
                   "
-                  ><span data-ui-icon="users"></span> Wer ist dabei? (Teilnehmer)</label
+                  ><span data-ui-icon="users"></span> Wer ist dabei?
+                  (Teilnehmer)</label
                 >
                 <div class="rsvp-quick-actions-bar">
                   <button
@@ -1608,7 +2014,9 @@
               >
               <div class="form-guests-row">
                 <div class="form-guest-stepper-card">
-                  <span class="form-guest-label"><span data-ui-icon="users"></span> Erwachsene</span>
+                  <span class="form-guest-label"
+                    ><span data-ui-icon="users"></span> Erwachsene</span
+                  >
                   <div class="form-stepper-control">
                     <button
                       type="button"
@@ -1632,7 +2040,9 @@
                   </div>
                 </div>
                 <div class="form-guest-stepper-card">
-                  <span class="form-guest-label"><span data-ui-icon="users"></span> Kinder</span>
+                  <span class="form-guest-label"
+                    ><span data-ui-icon="users"></span> Kinder</span
+                  >
                   <div class="form-stepper-control">
                     <button
                       type="button"
@@ -1699,7 +2109,8 @@
                 class="btn-add-item"
                 onclick="addItemBuilderRow()"
               >
-                <span data-ui-icon="plus"></span> Weiterer Punkt / Was fehlt noch?
+                <span data-ui-icon="plus"></span> Weiterer Punkt / Was fehlt
+                noch?
               </button>
             </div>
 
@@ -1757,7 +2168,14 @@
                 onclick="window.closeRecipeDetail()"
                 title="Schließen"
               >
-                <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m18 6-12 12M6 6l12 12"/></svg>
+                <svg
+                  class="ui-icon"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="m18 6-12 12M6 6l12 12" />
+                </svg>
               </button>
             </div>
           </div>
@@ -1818,7 +2236,11 @@
                 <span data-ui-icon="link"></span> Externes Web-Rezept
               </div>
               <div
-                style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 14px"
+                style="
+                  font-size: 0.82rem;
+                  color: var(--text-muted);
+                  margin-bottom: 14px;
+                "
               >
                 Dieses Gericht wurde als Online-Rezept hinterlegt.
               </div>
@@ -1842,7 +2264,8 @@
                   border-radius: 12px;
                 "
               >
-                <span data-ui-icon="globe"></span> <span>Rezept im Browser öffnen</span>
+                <span data-ui-icon="globe"></span>
+                <span>Rezept im Browser öffnen</span>
                 <span>↗</span>
               </a>
             </div>
@@ -1877,7 +2300,10 @@
             <!-- Zutaten Liste -->
             <div>
               <div class="recipe-section-heading">
-                <span><span data-ui-icon="cart"></span> Zutaten (antippen zum Abhaken)</span>
+                <span
+                  ><span data-ui-icon="cart"></span> Zutaten (antippen zum
+                  Abhaken)</span
+                >
               </div>
               <div id="recipe-detail-ingredients" class="recipe-ing-list"></div>
             </div>
@@ -1894,7 +2320,9 @@
           <!-- Zusätzliche Hinweise -->
           <div id="recipe-detail-notes-container" style="display: none">
             <div class="recipe-section-heading">
-              <span><span data-ui-icon="sparkle"></span> Tipps &amp; Hinweise</span>
+              <span
+                ><span data-ui-icon="sparkle"></span> Tipps &amp; Hinweise</span
+              >
             </div>
             <div id="recipe-detail-notes" class="recipe-notes-box"></div>
           </div>
@@ -1930,14 +2358,33 @@
                 class="btn-submit recipe-detail-edit"
                 onclick="window.editRecipeFromDetail()"
               >
-                <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg> Rezept bearbeiten
+                <svg
+                  class="ui-icon"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="M12 20h9" />
+                  <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z" />
+                </svg>
+                Rezept bearbeiten
               </button>
               <button
                 type="button"
                 class="btn-submit recipe-detail-delete"
                 onclick="window.deleteRecipeFromDetail()"
               >
-                <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M8 6V4h8v2m-11 0 1 14h12l1-14M10 11v5M14 11v5"/></svg> Löschen
+                <svg
+                  class="ui-icon"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    d="M3 6h18M8 6V4h8v2m-11 0 1 14h12l1-14M10 11v5M14 11v5"
+                  />
+                </svg>
+                Löschen
               </button>
             </div>
           </div>
@@ -1958,7 +2405,9 @@
     >
       <div class="modal-card" onclick="event.stopPropagation()">
         <div class="modal-header">
-          <h3 id="recipe-modal-title"><span data-ui-icon="file"></span> Neues Rezept anlegen</h3>
+          <h3 id="recipe-modal-title">
+            <span data-ui-icon="file"></span> Neues Rezept anlegen
+          </h3>
           <button
             type="button"
             class="btn-close-modal"
@@ -2184,9 +2633,7 @@
                 type="submit"
                 class="btn-submit"
                 id="submit-recipe-btn"
-                style="
-                  flex: 1.5;
-                "
+                style="flex: 1.5"
               >
                 Rezept speichern
               </button>
@@ -2246,7 +2693,17 @@
                 onclick="window.clearCart()"
                 title="Liste komplett leeren"
               >
-                <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M8 6V4h8v2m-11 0 1 14h12l1-14M10 11v5M14 11v5"/></svg> Leeren
+                <svg
+                  class="ui-icon"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    d="M3 6h18M8 6V4h8v2m-11 0 1 14h12l1-14M10 11v5M14 11v5"
+                  />
+                </svg>
+                Leeren
               </button>
             </div>
           </div>
@@ -2257,7 +2714,10 @@
             <button
               type="button"
               class="btn-submit"
-              style="background: var(--surface-raised); color: var(--text-color)"
+              style="
+                background: var(--surface-raised);
+                color: var(--text-color);
+              "
               onclick="window.closeCartModal()"
             >
               Schließen
@@ -2284,31 +2744,86 @@
       >
         <h3 id="push-device-title" tabindex="-1">Mitteilungen &amp; Gerät</h3>
         <p>Wähle den Nutzer und die Mitteilungen für dieses Gerät.</p>
-        <section class="push-status" id="push-status" data-state="checking" role="status" aria-live="polite">
+        <section
+          class="push-status"
+          id="push-status"
+          data-state="checking"
+          role="status"
+          aria-live="polite"
+        >
           <div class="push-status-top">
             <span class="push-status-dot" aria-hidden="true"></span>
-            <div><strong id="push-status-title">Status wird geprüft …</strong><div id="push-status-detail">Bitte einen Moment warten.</div></div>
+            <div>
+              <strong id="push-status-title">Status wird geprüft …</strong>
+              <div id="push-status-detail">Bitte einen Moment warten.</div>
+            </div>
           </div>
-          <div class="push-status-person"><span>Gerätenutzer</span><strong id="push-status-author">Noch nicht ausgewählt</strong></div>
+          <div class="push-status-person">
+            <span>Gerätenutzer</span
+            ><strong id="push-status-author">Noch nicht ausgewählt</strong>
+          </div>
         </section>
         <div class="form-group">
           <label for="push-device-author">Dein Name</label>
-          <select id="push-device-author" class="form-control" required></select>
+          <select
+            id="push-device-author"
+            class="form-control"
+            required
+          ></select>
         </div>
         <div class="push-settings-options">
-          <label class="push-setting-row push-setting-main"><span>Mitteilungen aktivieren</span><input id="push-enabled" type="checkbox" role="switch"></label>
+          <label class="push-setting-row push-setting-main"
+            ><span>Mitteilungen aktivieren</span
+            ><input id="push-enabled" type="checkbox" role="switch"
+          /></label>
           <div class="push-settings-heading">Welche Mitteilungen?</div>
           <div class="push-settings-list">
-            <label class="push-setting-row"><span>Termine und Abwesenheiten</span><input type="checkbox" role="switch" data-push-category="events"></label>
-            <label class="push-setting-row"><span>Terminerinnerungen</span><input type="checkbox" role="switch" data-push-category="reminders"></label>
-            <label class="push-setting-row"><span>Stauder</span><input type="checkbox" role="switch" data-push-category="stauder"></label>
-            <label class="push-setting-row"><span>Kasse</span><input type="checkbox" role="switch" data-push-category="kasse"></label>
-            <label class="push-setting-row"><span>Anschaffungen</span><input type="checkbox" role="switch" data-push-category="purchases"></label>
-            <label class="push-setting-row"><span>Ausgaben</span><input type="checkbox" role="switch" data-push-category="expenses"></label>
+            <label class="push-setting-row"
+              ><span>Termine und Abwesenheiten</span
+              ><input type="checkbox" role="switch" data-push-category="events"
+            /></label>
+            <label class="push-setting-row"
+              ><span>Terminerinnerungen</span
+              ><input
+                type="checkbox"
+                role="switch"
+                data-push-category="reminders"
+            /></label>
+            <label class="push-setting-row"
+              ><span>Stauder</span
+              ><input
+                type="checkbox"
+                role="switch"
+                data-push-category="stauder"
+            /></label>
+            <label class="push-setting-row"
+              ><span>Kasse</span
+              ><input type="checkbox" role="switch" data-push-category="kasse"
+            /></label>
+            <label class="push-setting-row"
+              ><span>Anschaffungen</span
+              ><input
+                type="checkbox"
+                role="switch"
+                data-push-category="purchases"
+            /></label>
+            <label class="push-setting-row"
+              ><span>Ausgaben</span
+              ><input
+                type="checkbox"
+                role="switch"
+                data-push-category="expenses"
+            /></label>
           </div>
         </div>
         <div class="push-settings-actions">
-          <button type="button" class="btn-modal-close push-settings-cancel" onclick="window.closePushDeviceModal()">Abbrechen</button>
+          <button
+            type="button"
+            class="btn-modal-close push-settings-cancel"
+            onclick="window.closePushDeviceModal()"
+          >
+            Abbrechen
+          </button>
           <button type="submit" class="btn-modal-close">Speichern</button>
         </div>
       </form>
@@ -2333,9 +2848,7 @@
       onclick="closeConfirmModal()"
     >
       <div class="custom-modal" onclick="event.stopPropagation()">
-        <h3 id="confirm-modal-title">
-          Bestätigung
-        </h3>
+        <h3 id="confirm-modal-title">Bestätigung</h3>
         <p
           id="confirm-modal-text"
           style="color: var(--text-color); font-size: 0.95rem; line-height: 1.5"
@@ -2346,7 +2859,11 @@
           <button
             type="button"
             class="btn-modal-close"
-            style="flex: 1; background: var(--surface-raised); color: var(--text-color)"
+            style="
+              flex: 1;
+              background: var(--surface-raised);
+              color: var(--text-color);
+            "
             onclick="closeConfirmModal()"
           >
             Abbrechen
@@ -2375,10 +2892,14 @@
         onclick="event.stopPropagation()"
         style="max-width: 320px"
       >
-        <h3>
-          <span data-ui-icon="users"></span> Gäste verwalten
-        </h3>
-        <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 16px">
+        <h3><span data-ui-icon="users"></span> Gäste verwalten</h3>
+        <p
+          style="
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-bottom: 16px;
+          "
+        >
           Wieviele zusätzliche Gäste kommen mit?
         </p>
 
@@ -2395,7 +2916,12 @@
             border: 1px solid rgba(255, 255, 255, 0.08);
           "
         >
-          <span style="font-weight: 700; color: var(--text-color); font-size: 0.9rem"
+          <span
+            style="
+              font-weight: 700;
+              color: var(--text-color);
+              font-size: 0.9rem;
+            "
             ><span data-ui-icon="users"></span> Erwachsene:</span
           >
           <div style="display: flex; align-items: center; gap: 10px">
@@ -2440,7 +2966,12 @@
             border: 1px solid rgba(255, 255, 255, 0.08);
           "
         >
-          <span style="font-weight: 700; color: var(--text-color); font-size: 0.9rem"
+          <span
+            style="
+              font-weight: 700;
+              color: var(--text-color);
+              font-size: 0.9rem;
+            "
             ><span data-ui-icon="users"></span> Kinder:</span
           >
           <div style="display: flex; align-items: center; gap: 10px">
@@ -2476,7 +3007,11 @@
           <button
             type="button"
             class="btn-modal-close"
-            style="flex: 1; background: var(--surface-raised); color: var(--text-color)"
+            style="
+              flex: 1;
+              background: var(--surface-raised);
+              color: var(--text-color);
+            "
             onclick="window.closeGuestsModal()"
           >
             Abbrechen
@@ -2493,13 +3028,62 @@
       </div>
     </div>
 
-    <div id="kasse-meeting-modal" class="custom-modal-overlay" style="display:none" onclick="window.closeKasseMeetingModal()">
-      <div class="custom-modal" role="dialog" aria-modal="true" aria-labelledby="kasse-meeting-modal-title" onclick="event.stopPropagation()" style="max-width:360px;text-align:left">
-        <h3 id="kasse-meeting-modal-title" class="compact-modal-title">Neues Treffen</h3>
+    <div
+      id="kasse-meeting-modal"
+      class="custom-modal-overlay"
+      style="display: none"
+      onclick="window.closeKasseMeetingModal()"
+    >
+      <div
+        class="custom-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="kasse-meeting-modal-title"
+        onclick="event.stopPropagation()"
+        style="max-width: 360px; text-align: left"
+      >
+        <h3 id="kasse-meeting-modal-title" class="compact-modal-title">
+          Neues Treffen
+        </h3>
         <form id="kasse-meeting-form">
-          <div class="form-group" style="margin-bottom:12px"><label for="kasse-meeting-date">Datum</label><input id="kasse-meeting-date" type="date" class="form-control" required></div>
-          <div class="form-group" style="margin-bottom:16px"><label for="kasse-meeting-name">Bezeichnung (optional)</label><input id="kasse-meeting-name" class="form-control" maxlength="60" placeholder="z. B. Grillabend"></div>
-          <div style="display:flex;gap:10px"><button type="button" class="btn-modal-close" style="flex:1;background:var(--surface-raised);color:var(--text-color)" onclick="window.closeKasseMeetingModal()">Abbrechen</button><button type="submit" class="btn-modal-close" style="flex:1.2;background:var(--primary-color)">Anlegen</button></div>
+          <div class="form-group" style="margin-bottom: 12px">
+            <label for="kasse-meeting-date">Datum</label
+            ><input
+              id="kasse-meeting-date"
+              type="date"
+              class="form-control"
+              required
+            />
+          </div>
+          <div class="form-group" style="margin-bottom: 16px">
+            <label for="kasse-meeting-name">Bezeichnung (optional)</label
+            ><input
+              id="kasse-meeting-name"
+              class="form-control"
+              maxlength="60"
+              placeholder="z. B. Grillabend"
+            />
+          </div>
+          <div style="display: flex; gap: 10px">
+            <button
+              type="button"
+              class="btn-modal-close"
+              style="
+                flex: 1;
+                background: var(--surface-raised);
+                color: var(--text-color);
+              "
+              onclick="window.closeKasseMeetingModal()"
+            >
+              Abbrechen</button
+            ><button
+              type="submit"
+              class="btn-modal-close"
+              style="flex: 1.2; background: var(--primary-color)"
+            >
+              Anlegen
+            </button>
+          </div>
         </form>
       </div>
     </div>
@@ -2542,7 +3126,12 @@
 
         <!-- Betrag -->
         <div class="form-group" style="margin-bottom: 12px">
-          <label style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted)"
+          <label
+            style="
+              font-size: 0.8rem;
+              font-weight: 700;
+              color: var(--text-muted);
+            "
             >Betrag (€)</label
           >
           <input
@@ -2565,7 +3154,11 @@
         <div class="form-group" style="margin-bottom: 12px">
           <label
             for="kasse-purpose"
-            style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted)"
+            style="
+              font-size: 0.8rem;
+              font-weight: 700;
+              color: var(--text-muted);
+            "
             >Zweck / Wofür?</label
           >
           <select
@@ -2589,7 +3182,12 @@
 
         <!-- Datum -->
         <div class="form-group" style="margin-bottom: 12px">
-          <label style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted)"
+          <label
+            style="
+              font-size: 0.8rem;
+              font-weight: 700;
+              color: var(--text-muted);
+            "
             >Datum</label
           >
           <input type="date" id="kasse-date" class="form-control" required />
@@ -2597,7 +3195,12 @@
 
         <!-- Optionale Notiz -->
         <div class="form-group" style="margin-bottom: 16px">
-          <label style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted)"
+          <label
+            style="
+              font-size: 0.8rem;
+              font-weight: 700;
+              color: var(--text-muted);
+            "
             >Notiz / Info (optional)</label
           >
           <input
@@ -2612,7 +3215,11 @@
           <button
             type="button"
             class="btn-modal-close"
-            style="flex: 1; background: var(--surface-raised); color: var(--text-color)"
+            style="
+              flex: 1;
+              background: var(--surface-raised);
+              color: var(--text-color);
+            "
             onclick="window.closeKasseModal()"
           >
             Abbrechen
@@ -2630,20 +3237,54 @@
       </div>
     </div>
 
-    <div id="expense-modal" class="custom-modal-overlay" style="display: none" onclick="window.closeExpenseForm()">
-      <div class="custom-modal expenses-modal" onclick="event.stopPropagation()">
-        <h3 id="expense-form-title" class="compact-modal-title">Neue Ausgabe</h3>
+    <div
+      id="expense-modal"
+      class="custom-modal-overlay"
+      style="display: none"
+      onclick="window.closeExpenseForm()"
+    >
+      <div
+        class="custom-modal expenses-modal"
+        onclick="event.stopPropagation()"
+      >
+        <h3 id="expense-form-title" class="compact-modal-title">
+          Neue Ausgabe
+        </h3>
         <form id="expense-form">
           <div id="expense-fields">
             <label for="expense-description">Wofür?</label>
-            <input id="expense-description" class="form-control" maxlength="120" placeholder="z. B. Einkauf">
+            <input
+              id="expense-description"
+              class="form-control"
+              maxlength="120"
+              placeholder="z. B. Einkauf"
+            />
             <label for="expense-payer">Bezahlt von Familie</label>
             <select id="expense-payer" class="form-control" required></select>
-            <fieldset class="expenses-people"><legend>Für welche Personen?</legend><div id="expense-people"></div></fieldset>
+            <fieldset class="expenses-people">
+              <legend>Für welche Personen?</legend>
+              <div id="expense-people"></div>
+            </fieldset>
           </div>
           <label for="expense-amount">Betrag (€)</label>
-          <input id="expense-amount" class="form-control" type="number" min="0.01" step="0.01" inputmode="decimal" required>
-          <div class="expenses-actions"><button type="button" class="btn-header-action" onclick="window.closeExpenseForm()">Abbrechen</button><button type="submit" class="btn-kasse-add">Speichern</button></div>
+          <input
+            id="expense-amount"
+            class="form-control"
+            type="number"
+            min="0.01"
+            step="0.01"
+            inputmode="decimal"
+            required
+          />
+          <div class="expenses-actions">
+            <button
+              type="button"
+              class="btn-header-action"
+              onclick="window.closeExpenseForm()"
+            >
+              Abbrechen</button
+            ><button type="submit" class="btn-kasse-add">Speichern</button>
+          </div>
         </form>
       </div>
     </div>
@@ -2666,7 +3307,12 @@
 
         <!-- Titel / Gegenstand -->
         <div class="form-group" style="margin-bottom: 12px">
-          <label style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted)"
+          <label
+            style="
+              font-size: 0.8rem;
+              font-weight: 700;
+              color: var(--text-muted);
+            "
             >Gegenstand / Was wird gebraucht?</label
           >
           <input
@@ -2680,9 +3326,19 @@
 
         <!-- Geschätzter Preis (€) -->
         <div class="form-group" style="margin-bottom: 12px">
-          <label style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted)"
+          <label
+            style="
+              font-size: 0.8rem;
+              font-weight: 700;
+              color: var(--text-muted);
+            "
             >Geschätzter Preis (€)
-            <span style="font-size: 0.7rem; font-weight: normal; color: var(--text-muted)"
+            <span
+              style="
+                font-size: 0.7rem;
+                font-weight: normal;
+                color: var(--text-muted);
+              "
               >(optional)</span
             ></label
           >
@@ -2698,7 +3354,12 @@
 
         <!-- Priorität -->
         <div class="form-group" style="margin-bottom: 12px">
-          <label style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted)"
+          <label
+            style="
+              font-size: 0.8rem;
+              font-weight: 700;
+              color: var(--text-muted);
+            "
             >Priorität / Dringlichkeit</label
           >
           <div class="kasse-type-toggle" style="margin: 0">
@@ -2731,9 +3392,19 @@
 
         <!-- Web-Link -->
         <div class="form-group" style="margin-bottom: 12px">
-          <label style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted)"
+          <label
+            style="
+              font-size: 0.8rem;
+              font-weight: 700;
+              color: var(--text-muted);
+            "
             >Web-Link / Shop-Link
-            <span style="font-size: 0.7rem; font-weight: normal; color: var(--text-muted)"
+            <span
+              style="
+                font-size: 0.7rem;
+                font-weight: normal;
+                color: var(--text-muted);
+              "
               >(optional)</span
             ></label
           >
@@ -2747,9 +3418,19 @@
 
         <!-- Notiz -->
         <div class="form-group" style="margin-bottom: 16px">
-          <label style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted)"
+          <label
+            style="
+              font-size: 0.8rem;
+              font-weight: 700;
+              color: var(--text-muted);
+            "
             >Notiz / Details
-            <span style="font-size: 0.7rem; font-weight: normal; color: var(--text-muted)"
+            <span
+              style="
+                font-size: 0.7rem;
+                font-weight: normal;
+                color: var(--text-muted);
+              "
               >(optional)</span
             ></label
           >
@@ -2765,7 +3446,11 @@
           <button
             type="button"
             class="btn-modal-close"
-            style="flex: 1; background: var(--surface-raised); color: var(--text-color)"
+            style="
+              flex: 1;
+              background: var(--surface-raised);
+              color: var(--text-color);
+            "
             onclick="window.closePurchaseModal()"
           >
             Abbrechen
@@ -2879,7 +3564,12 @@
             >
               +
             </button>
-            <span style="font-size: 0.85rem; color: var(--text-muted); margin-left: 4px"
+            <span
+              style="
+                font-size: 0.85rem;
+                color: var(--text-muted);
+                margin-left: 4px;
+              "
               >Kiste(n)</span
             >
           </div>
@@ -2908,7 +3598,11 @@
           <button
             type="button"
             class="btn-modal-close"
-            style="flex: 1; background: var(--surface-raised); color: var(--text-color)"
+            style="
+              flex: 1;
+              background: var(--surface-raised);
+              color: var(--text-color);
+            "
             onclick="window.closeStauderKisteModal()"
           >
             Abbrechen
@@ -2941,28 +3635,43 @@
     <script>
       const scrollContent = document.getElementById("content");
       const updateScrollAppearance = () => {
-        document.body.classList.toggle("is-scrolled", scrollContent.scrollTop > 8);
+        document.body.classList.toggle(
+          "is-scrolled",
+          scrollContent.scrollTop > 8,
+        );
       };
-      scrollContent.addEventListener("scroll", updateScrollAppearance, { passive: true });
+      scrollContent.addEventListener("scroll", updateScrollAppearance, {
+        passive: true,
+      });
       updateScrollAppearance();
 
       // Der Header ergänzt das systemeigene Tippen auf die iOS-Statusleiste.
       const pageHeader = document.querySelector("body > header");
       const scrollToTop = () => {
-        if (document.querySelector('#theme-menu[open]')) return;
-        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        scrollContent.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+        if (document.querySelector("#theme-menu[open]")) return;
+        const reduceMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
+        scrollContent.scrollTo({
+          top: 0,
+          behavior: reduceMotion ? "auto" : "smooth",
+        });
       };
       pageHeader.addEventListener("click", (event) => {
-        if (event.target.closest("button, a, summary, input, select, .theme-menu")) return;
+        if (
+          event.target.closest("button, a, summary, input, select, .theme-menu")
+        )
+          return;
         scrollToTop();
       });
-      pageHeader.querySelector(".title-stack").addEventListener("keydown", (event) => {
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          scrollToTop();
-        }
-      });
+      pageHeader
+        .querySelector(".title-stack")
+        .addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            scrollToTop();
+          }
+        });
 
       // Tab Switching
       function switchTab(tabId, el) {
@@ -3059,7 +3768,10 @@
               : window.currentAufgabenSubTab === "stauder"
                 ? "Stauder Kronkorken & Kisten"
                 : "Offene Anschaffungen & Budget",
-          kasse: window.currentKasseSubTab === "ausgaben" ? "Ausgaben" : "Gemeinschaftskasse",
+          kasse:
+            window.currentKasseSubTab === "ausgaben"
+              ? "Ausgaben"
+              : "Gemeinschaftskasse",
         };
         document.getElementById("header-sub-title").textContent =
           subTitles[tabId] || "Klapsentouren";
@@ -3090,7 +3802,8 @@
           }
         })
         .catch(() => {
-          document.getElementById("app-version").textContent = "Version nicht verfügbar";
+          document.getElementById("app-version").textContent =
+            "Version nicht verfügbar";
         });
 
       // Ladebildschirm: Fortschritt, Status und Übergang in die App
@@ -3218,7 +3931,10 @@
       window.doForceUpdate = async function () {
         window.closeConfirmModal();
         if (navigator.onLine === false) {
-          window.showAppModal("Keine Verbindung", "Bitte verbinde dich mit dem Internet und versuche es erneut.");
+          window.showAppModal(
+            "Keine Verbindung",
+            "Bitte verbinde dich mit dem Internet und versuche es erneut.",
+          );
           return;
         }
         window.showLoading(true, "Aktualisiere...");
@@ -3226,10 +3942,15 @@
           const refresh = async () => {
             if ("caches" in window) {
               const keys = await caches.keys();
-              await Promise.all(keys.filter((key) => key.startsWith("klapsentouren-cache-")).map((key) => caches.delete(key)));
+              await Promise.all(
+                keys
+                  .filter((key) => key.startsWith("klapsentouren-cache-"))
+                  .map((key) => caches.delete(key)),
+              );
             }
             if ("serviceWorker" in navigator) {
-              const registration = await navigator.serviceWorker.getRegistration();
+              const registration =
+                await navigator.serviceWorker.getRegistration();
               if (registration) await registration.update();
             }
           };
@@ -3237,7 +3958,9 @@
           try {
             await Promise.race([
               refresh(),
-              new Promise((resolve) => { timeout = setTimeout(resolve, 4000); }),
+              new Promise((resolve) => {
+                timeout = setTimeout(resolve, 4000);
+              }),
             ]);
           } finally {
             clearTimeout(timeout);
@@ -3252,7 +3975,10 @@
         } catch (e) {
           console.error("Neuladen fehlgeschlagen:", e);
           window.showLoading(false);
-          window.showAppModal("Aktualisierung fehlgeschlagen", "Bitte lade die App erneut oder versuche es später noch einmal.");
+          window.showAppModal(
+            "Aktualisierung fehlgeschlagen",
+            "Bitte lade die App erneut oder versuche es später noch einmal.",
+          );
         }
       };
     </script>
